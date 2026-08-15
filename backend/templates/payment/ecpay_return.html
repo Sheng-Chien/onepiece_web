@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}付款結果 | 漫遊日本{% endblock %}
+
+{% block page_css %}
+    {# 沿用步驟 10 做的彈跳視窗樣式，這裡直接當成整頁內容的卡片樣式重複使用。 #}
+    <link rel="stylesheet" type="text/css" href="{% static 'css/checkout.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div id="tripmap">
+        <div class="container" style="display:flex; justify-content:center; padding: 60px 0;">
+            <div class="modal-box" style="position:static;" id="orderStatusBox" data-order-id="{{ order.id }}">
+                {% if order.status == "paid" %}
+                    <h2>付款成功！</h2>
+                    <p>感謝您的購買，訂單已成立。</p>
+                {% elif order.status == "failed" %}
+                    <h2>付款失敗</h2>
+                    <p>很抱歉，這筆交易未能完成付款，請返回購物車重新結帳。</p>
+                {% else %}
+                    <h2>付款處理中…</h2>
+                    <p>已收到您從 ECPay 返回的結果，正在確認付款狀態，請稍候幾秒。</p>
+                {% endif %}
+                <p>訂單編號：#<span id="orderId">{{ order.id }}</span></p>
+                <p class="modal-total">總金額：$<span id="orderTotal">{{ order.total_amount }}</span></p>
+                <p>目前狀態：<span id="orderStatusText">{{ order.get_status_display }}</span></p>
+                <a href="{% url 'shop_page' %}"><button id="backToShopBtn">回商店繼續逛逛</button></a>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_scripts %}
+    <script>
+        // ECPay 的 Server 端通知（payment_ecpay_notify）跟瀏覽器被導回這個頁面
+        // 是兩個獨立的請求，順序不保證誰先到；所以這裡用簡單的輪詢，
+        // 確保畫面上顯示的狀態一定是資料庫裡最新、經過驗證的結果。
+        (function poll() {
+            var box = document.getElementById("orderStatusBox");
+            var orderId = box.dataset.orderId;
+            var attempts = 0;
+
+            function check() {
+                attempts += 1;
+                fetch("/api/orders/" + orderId + "/status/")
+                    .then(function (res) { return res.json(); })
+                    .then(function (data) {
+                        document.getElementById("orderStatusText").textContent = data.status_display;
+                        if (data.status === "paid" || data.status === "failed" || attempts >= 10) {
+                            if (data.status === "paid") {
+                                location.reload();
+                            }
+                            return;
+                        }
+                        setTimeout(check, 1500);
+                    })
+                    .catch(function () {
+                        // Non-critical: the page already shows the server-rendered status.
+                    });
+            }
+
+            if (box.dataset.orderId) {
+                check();
+            }
+        })();
+    </script>
+{% endblock %}

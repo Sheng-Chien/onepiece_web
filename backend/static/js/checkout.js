@@ -12,13 +12,17 @@
  * `getCsrfToken()` / `.cartAmount` badge handling come from common.js,
  * which is loaded (as a classic, non-module script) before this file.
  *
- * Step 10: on successful checkout, show the "#checkoutModal" overlay
- * (markup lives in checkout.html) with the order summary instead of a
- * plain `alert()`.
+ * Step 10 originally showed a "#checkoutModal" overlay with the order
+ * summary right after POST /api/checkout/. Since integrating ECPay, that
+ * POST only creates an "awaiting_payment" Order — it no longer means the
+ * sale is final — so handleCheckout() now redirects the browser to the
+ * `payment_url` (ECPay's hosted checkout) instead of showing that modal.
+ * The actual "success" screen lives at payment/ecpay_return.html, rendered
+ * server-side once ECPay's webhook (payment_ecpay_notify) confirms payment.
  *
  * Step 14: an optional "#checkoutEmail" input is rendered alongside the
  * total so a guest can opt in to receiving an order confirmation email
- * (sent server-side by shop/emails.py once the order is created).
+ * (sent server-side by shop/emails.py once the order is marked as paid).
  */
 
 function renderCart(data) {
@@ -122,34 +126,13 @@ async function handleCheckout() {
             alert(data.error || "結帳失敗，請稍後再試");
             return;
         }
-        showCheckoutModal(data);
+        // 訂單（狀態 awaiting_payment）已經建立、購物車也清空了；
+        // 剩下就是把瀏覽器帶去 ECPay 收銀台完成信用卡付款。
+        location.href = data.payment_url;
     } catch (err) {
         console.error("結帳失敗", err);
         alert("結帳失敗，請稍後再試");
     }
 }
-
-/** 用結帳 API 回傳的 order_id/items/total_amount 填滿並顯示「結帳完成」彈跳視窗。 */
-function showCheckoutModal(data) {
-    document.querySelector("#modalOrderId").textContent = data.order_id;
-    document.querySelector("#modalTotal").textContent = data.total_amount;
-    document.querySelector("#modalItemList").innerHTML = data.items
-        .map((item) => `<li>${item.name} x ${item.quantity} = $${item.subtotal}</li>`)
-        .join("");
-
-    document.querySelector("#checkoutModal").style.display = "flex";
-
-    // 購物車已經被後端清空，畫面也同步清空。
-    document.querySelector(".productsList").innerHTML = "";
-    document.querySelector(".finalPrice").innerHTML = "";
-    document.querySelectorAll(".cartAmount").forEach((el) => {
-        el.textContent = "0";
-    });
-}
-
-document.querySelector("#modalCloseBtn").addEventListener("click", () => {
-    document.querySelector("#checkoutModal").style.display = "none";
-    location.href = "/shop/"; // 結帳完成後導回商店頁，可依需求調整。
-});
 
 loadCart();

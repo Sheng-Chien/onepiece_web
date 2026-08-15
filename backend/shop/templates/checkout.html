@@ -42,17 +42,8 @@
             <div class="finalPrice"></div>
         </div>
     </div>
-
-    {# Step 10: 結帳完成後顯示訂單摘要的彈跳視窗，預設隱藏，由 checkout.js 控制顯示/隱藏。 #}
-    <div id="checkoutModal" class="modal-overlay" style="display:none;">
-        <div class="modal-box">
-            <h2>結帳完成</h2>
-            <p>訂單編號：#<span id="modalOrderId"></span></p>
-            <ul id="modalItemList"></ul>
-            <p class="modal-total">總金額：$<span id="modalTotal"></span></p>
-            <button id="modalCloseBtn">關閉</button>
-        </div>
-    </div>
+    {# 結帳完成的彈跳視窗（步驟 10）已經改成 payment/ecpay_return.html 這個獨立頁面，
+       因為串接 ECPay 後「結帳」只是導向收銀台，不是馬上完成，見 checkout.js 的說明。 #}
 {% endblock %}
 
 {% block extra_scripts %}

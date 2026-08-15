@@ -22,4 +22,17 @@ urlpatterns = [
     path("api/cart/add/", views.cart_add, name="api_cart_add"),
     path("api/cart/remove/", views.cart_remove, name="api_cart_remove"),
     path("api/checkout/", views.checkout, name="api_checkout"),
+    path("api/orders/<int:order_id>/status/", views.order_status, name="api_order_status"),
+    # --- ECPay 金流串接 ---
+    path(
+        "payment/ecpay/<int:order_id>/create/",
+        views.payment_ecpay_create,
+        name="payment_ecpay_create",
+    ),
+    path("payment/ecpay/notify/", views.payment_ecpay_notify, name="payment_ecpay_notify"),
+    path(
+        "payment/ecpay/<int:order_id>/return/",
+        views.payment_ecpay_return,
+        name="payment_ecpay_return",
+    ),
 ]

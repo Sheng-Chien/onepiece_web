@@ -1,0 +1,21 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>正在導向付款頁面…</title>
+</head>
+<body>
+    <p>正在導向 ECPay 付款頁面，請稍候…</p>
+
+    {# 頁面本身不是給人看的：載入後立刻用 JS 自動送出，把瀏覽器帶去 ECPay 收銀台。 #}
+    <form id="ecpayForm" method="POST" action="{{ ecpay_api_url }}">
+        {% for key, value in params.items %}
+        <input type="hidden" name="{{ key }}" value="{{ value }}">
+        {% endfor %}
+    </form>
+    <script>
+        document.getElementById("ecpayForm").submit();
+    </script>
+</body>
+</html>

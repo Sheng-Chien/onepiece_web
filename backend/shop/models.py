@@ -84,7 +84,10 @@ class Order(models.Model):
 
     STATUS_CHOICES = [
         ("pending", "待處理"),
+        # 訂單已建立、正要導去 ECPay 收銀台，尚未收到付款結果。
+        ("awaiting_payment", "待付款"),
         ("paid", "已付款"),
+        ("failed", "付款失敗"),
         ("cancelled", "已取消"),
     ]
 
@@ -104,6 +107,14 @@ class Order(models.Model):
     status = models.CharField(
         max_length=20, choices=STATUS_CHOICES, default="pending"
     )
+    # ECPay 金流串接（開發計畫「串接綠界金流ECPay」）新增的欄位。
+    # merchant_trade_no 是我們送給 ECPay 的訂單編號（ECPay 規定限英數字、長度20），
+    # 拿來在收到 Server 通知時反查是哪一筆 Order。
+    merchant_trade_no = models.CharField(max_length=20, unique=True, null=True, blank=True)
+    # ecpay_trade_no 是 ECPay 那邊自己產生的交易編號，方便日後對帳/客服查詢。
+    ecpay_trade_no = models.CharField(max_length=30, null=True, blank=True)
+    # 收到 ECPay 付款成功 Server 通知的時間點；status 變成 paid 的當下一起寫入。
+    paid_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

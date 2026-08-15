@@ -13,8 +13,15 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# 讀取 backend/.env（若存在）。這個檔案不進 git（見 .gitignore），
+# 本機開發用來放 Gmail 帳密、ECPay 正式金鑰等不該寫死在程式碼裡的機密設定。
+# 找不到檔案時 load_dotenv 不會報錯，環境變數保持原樣（走下面各個 os.environ.get 的預設值）。
+load_dotenv(BASE_DIR / ".env")
 
 
 # Quick-start development settings - unsuitable for production
@@ -167,3 +174,17 @@ if GMAIL_USER and GMAIL_APP_PASSWORD:
 else:
     EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
     DEFAULT_FROM_EMAIL = 'webmaster@localhost'
+
+
+# 綠界科技 ECPay 金流串接
+# https://developers.ecpay.com.tw/
+#
+# 預設值直接填 ECPay 官方公開的「測試環境」帳密（MerchantID 2000132），
+# 所以本機開發不用額外設定任何環境變數就能先跑通整個串接流程；
+# 之後申請到正式商店資料後，只要在環境變數蓋掉這幾個值即可，程式碼不用改。
+ECPAY_MERCHANT_ID = os.environ.get('ECPAY_MERCHANT_ID', '2000132')
+ECPAY_HASH_KEY = os.environ.get('ECPAY_HASH_KEY', '5294y06JbISpM5x9')
+ECPAY_HASH_IV = os.environ.get('ECPAY_HASH_IV', 'v77hoKGq4kWxNNIS')
+ECPAY_API_URL = os.environ.get(
+    'ECPAY_API_URL', 'https://payment-stage.ecpay.com.tw/Cashier/AioCheckOut/V5'
+)
