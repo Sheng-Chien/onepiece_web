@@ -1,0 +1,16 @@
+您好，
+
+感謝您在漫遊日本購物！以下是您的訂單明細：
+
+訂單編號：#{{ order.id }}
+下單時間：{{ order.created_at|date:"Y-m-d H:i" }}
+
+商品明細：
+{% for item in order.items.all %}- {{ item.product_name }} x {{ item.quantity }} = ${{ item.subtotal }}
+{% endfor %}
+--------------------
+總金額：${{ order.total_amount }}
+
+此信件為系統自動寄送，如有任何問題請直接回覆此信與我們聯繫。
+
+漫遊日本 敬上

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}買い物かご | 漫遊日本{% endblock %}
+
+{% block page_css %}
+    {# checkout.html originally reused recommend2.css (there was never a dedicated checkout.css). #}
+    <link rel="stylesheet" type="text/css" href="{% static 'css/recommend2.css' %}">
+    {# Step 10: "結帳完成" 彈跳視窗樣式。 #}
+    <link rel="stylesheet" type="text/css" href="{% static 'css/checkout.css' %}">
+{% endblock %}
+
+{% block extra_head %}
+    {# Swiper is used further down for the (currently commented-out) hotspot carousel. #}
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+{% endblock %}
+
+{% block content %}
+    <!-- banner -->
+    <div id="banner">
+        <div class="banner image">
+            <div class="banner_words"><strong>由布院</strong></div>
+        </div>
+    </div>
+
+    <div id="banner_phone">
+        <img src="{% static 'img/由布院1.jpg' %}" alt="由布院">
+    </div>
+
+    <!-- tripmap -->
+    <div id="tripmap">
+        <h2><strong>買い物かご</strong></h2>
+        <div class="container">
+            <div class="productsContent">
+                <div class="item_groups">
+                    {# Rendered by checkout.js via fetch("/api/cart/") once step 6/7 wires up the cart API. #}
+                    <div data-aos="fade-up" data-aos-duration="1000" class="productsList"></div>
+                </div>
+            </div>
+            {# Rendered by checkout.js via fetch("/api/cart/") once step 6 wires up the cart API. #}
+            <div class="finalPrice"></div>
+        </div>
+    </div>
+
+    {# Step 10: 結帳完成後顯示訂單摘要的彈跳視窗，預設隱藏，由 checkout.js 控制顯示/隱藏。 #}
+    <div id="checkoutModal" class="modal-overlay" style="display:none;">
+        <div class="modal-box">
+            <h2>結帳完成</h2>
+            <p>訂單編號：#<span id="modalOrderId"></span></p>
+            <ul id="modalItemList"></ul>
+            <p class="modal-total">總金額：$<span id="modalTotal"></span></p>
+            <button id="modalCloseBtn">關閉</button>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_scripts %}
+    {# type="module" because checkout.js uses ES module `import`/`fetch`. #}
+    <script type="module" src="{% static 'js/checkout.js' %}"></script>
+
+    <script>
+        var swiper = new Swiper('.swiper-container', {
+            effect: 'coverflow',
+            grabCursor: true,
+            centeredSlides: true,
+            slidesPerView: 'auto',
+            autoplay: {
+                delay: 3000,
+            },
+            coverflowEffect: {
+                rotate: 50,
+                stretch: 0,
+                depth: 100,
+                modifier: 1,
+                slideShadows: true,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+            },
+        });
+    </script>
+{% endblock %}

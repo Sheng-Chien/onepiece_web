@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {# --- Libraries used on (almost) every page; kept here once instead of --- #}
+    {# --- being copy/pasted into each legacy HTML file's <head>.           --- #}
+    <script src="https://kit.fontawesome.com/05c128ff7b.js" crossorigin="anonymous"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    {# Each page keeps its own historical stylesheet (index.css, shop.css, ...). #}
+    {% block page_css %}{% endblock %}
+
+    {# Hook for a page that needs extra libraries (e.g. Swiper on index/about/checkout). #}
+    {% block extra_head %}{% endblock %}
+
+    <title>{% block title %}漫遊日本 | Rondo Japan{% endblock %}</title>
+</head>
+
+<body>
+    {# .wrap only sets max-width/centering (see shop.css/love.css/recommend.css); #}
+    {# applying it uniformly here instead of copy/pasting it into every page. #}
+    <div class="wrap">
+        {% include "partials/nav.html" %}
+
+        {% block content %}{% endblock %}
+
+        {% include "partials/footer.html" %}
+        {% include "partials/up_icon.html" %}
+    </div>
+
+    {# Shared "scroll to top" / AOS.init() / filter-drawer toggle behaviour. #}
+    <script src="{% static 'js/common.js' %}"></script>
+
+    {# Hook for page-specific inline scripts (Swiper init, accordions, etc.). #}
+    {% block extra_scripts %}{% endblock %}
+</body>
+
+</html>

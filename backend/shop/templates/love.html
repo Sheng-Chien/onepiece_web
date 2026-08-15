@@ -1,0 +1,396 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}私のお気に入り | 漫遊日本{% endblock %}
+
+{% block page_css %}
+    <link rel="stylesheet" type="text/css" href="{% static 'css/love.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- banner -->
+        <div id="banner">
+            <div class="banner image">
+                <div class="banner_words"><strong>私のお気に入り</strong></div>
+            </div>
+        </div>
+
+        <div id="banner_phone">
+            <img src="{% static 'img/動漫圖片/我的最愛.jpg' %}" alt="我的最愛">
+        </div>
+
+        <!--  love -->
+        <div id="love">
+            <div class="container">
+                <h2>宮殿ファンにおすすめ</h2>
+            </div>
+        </div>
+
+        <!-- love_arrange -->
+        <div id="love_arrange">
+            <!-- <div class="container"> -->
+            <div class="item_groups">
+                <div class="arrange_groups">
+                    <div class="arrange_item">
+                        <p><strong>選別動漫</strong></p>
+                        <select class="animations">
+                        <option value="1"  selected><p>天空の城</p></option>
+                        <option value="2">トトロ</option>
+                        <option value="3">ポニョ</option>
+                        <option value="4">魔法の王女</option>
+                        <option value="5">魔女の宅急便</option>
+                        <option value="6">隠された少女</option>
+                        <option value="7">風が吹く</option>
+                        <option value="8">心の谷</option>
+                        </select>
+                    </div>
+                    <div class="arrange_address">
+                        <p><strong>地域を選択</strong></p>
+                        <select class="address">
+                        <option value="1"  selected>本州</option>
+                        <option value="2">北海道</option>
+                        <option value="3">九州</option>
+                        <option value="4">四国</option>
+                        </select>
+                    </div>
+                    <div class="arrange_type">
+                        <p><strong>タイプを選択</strong></p>
+                        <select class="types">
+                        <option value="1"  selected>食</option>
+                        <option value="2">行</option>
+                        <option value="3">人</option>
+                        <option value="4">樂</option>
+                        </select>
+                    </div>
+                    <div class="arrange_search">
+                        <p><strong>
+                                    キーワード検索</strong></p>
+                        <input type="text" name="">
+                    </div>
+                </div>
+                <div class="arrange_pages">
+                    <span>1</span>
+                    <span>-</span>
+                    <span>12</span>
+                    <span>of</span>
+                    <span>50</span>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- recommend -->
+        <div data-aos="fade-up" data-aos-duration="1000">
+            <div id="recommend">
+                <div class="container">
+                    <div class="item_groups">
+                        <div class="re item1">
+                            <div class="item1_container">
+                                <a href="{% url 'about_page' %}"><img src="{% static 'img/龍貓森林2_本州.jpg' %}" alt="龍貓森林2"></a>
+                                <a href="{% url 'about_page' %}">
+                                    <p class="item1words"><img src="{% static 'img/日本國旗.png' %}" alt="日本國旗"><strong>本州 Honshu-樂</strong></p>
+                                </a>
+                            </div>
+                            <div class="suggest">
+                                <div class="suggest_img">
+                                    <img src="{% static 'img/網紅碩哥.png' %}" alt="照片">
+                                </div>
+                                <div class="suggest_words">
+                                    <p class="re_date"><strong>2018/10/16</strong></p>
+                                    <a href="{% url 'about_page' %}">
+                                        <p class="re_content1"><strong>
+                                自然に来て楽しむことができます。
+                        </strong>
+                                        </p>
+                                    </a>
+                                    <p class="re_address1"><strong>
+                            ＃となりのトトロ/本州</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="re item2">
+                            <div class="item2_container">
+                                <a href="{% url 'about_page' %}">
+                                    <img src="{% static 'img/食1.jpeg' %}" alt="龍貓泡芙">
+                                    <P class="item2words"><img src="{% static 'img/日本國旗.png' %}" alt="日本國旗"><strong>本州 Honshu-食</strong></P>
+                                </a>
+                            </div>
+                            <div class="suggest">
+                                <div class="suggest_img">
+                                    <img src="{% static 'img/網紅碩哥.png' %}" alt="照片">
+                                </div>
+                                <div class="suggest_words">
+                                    <p class="re_date"><strong>2018/12/18</strong></p>
+                                    <a href="{% url 'about_page' %}">
+                                        <p class="re_content2"><strong>
+                                おいしい食べ物。
+                        </strong>
+                                        </p>
+                                    </a>
+                                    <p class="re_address2"><strong>
+                                ＃となりのトトロレストラン/本州</strong></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="re item3">
+                            <div class="item3_container">
+                                <a href="{% url 'about_page' %}">
+                                    <img src="{% static 'img/天空之城_本州.jpg' %}" alt="天空之城">
+                                    <P class="item3words"><img src="{% static 'img/日本國旗.png' %}" alt="日本國旗"><strong>本州 Honshu-樂</strong></P>
+                                </a>
+                            </div>
+                            <div class="suggest">
+                                <div class="suggest_img">
+                                    <img src="{% static 'img/網紅碩哥.png' %}" alt="照片">
+                                </div>
+                                <div class="suggest_words">
+                                    <p class="re_date"><strong>2018/12/10</strong></p>
+                                    <a href="{% url 'about_page' %}">
+                                        <p class="re_content3"><strong>ここには美しい景色があります。
+                        </strong>
+                                        </p>
+                                    </a>
+                                    <p class="re_address3"><strong>
+                                ＃天空の城/本州</strong></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="re item7">
+                            <div class="item7_container">
+                                <a href="{% url 'about_page' %}">
+                                    <img src="{% static 'img/北海道_風起.jpg' %}" alt="萬平旅館">
+                                    <P class="item7words"><img src="{% static 'img/日本國旗.png' %}" alt="日本國旗"><strong>北海道 Hokkaido-人</strong></P>
+                                </a>
+                            </div>
+                            <div class="suggest">
+                                <div class="suggest_img">
+                                    <img src="{% static 'img/網紅碩哥.png' %}" alt="照片">
+                                </div>
+                                <div class="suggest_words">
+                                    <p class="re_date"><strong>2018/12/18</strong></p>
+                                    <a href="{% url 'about_page' %}">
+                                        <p class="re_content7"><strong>
+                                    高品質のホテル。
+                            </strong>
+                                        </p>
+                                    </a>
+                                    <p class="re_address7"><strong>
+                                ワンピンゲストハウス/北海道</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="re item8">
+                            <div class="item8_container">
+                                <a href="{% url 'about_page' %}">
+                                    <img src="{% static 'img/四國_道後溫泉本館1.jpg' %}" alt="道後溫泉">
+                                    <P class="item8words"><img src="{% static 'img/日本國旗.png' %}" alt="日本國旗"><strong>四国 Shikoku-人</strong></P>
+                                </a>
+                            </div>
+                            <div class="suggest">
+                                <div class="suggest_img">
+                                    <img src="{% static 'img/網紅碩哥.png' %}" alt="照片">
+                                </div>
+                                <div class="suggest_words">
+                                    <p class="re_date"><strong>2018/12/20</strong></p>
+                                    <a href="{% url 'about_page' %}">
+                                        <p class="re_content8"><strong>遊ぶのに適した場所。
+                            </strong>
+                                        </p>
+                                    </a>
+                                    <p class="re_address8"><strong>
+                                    ＃道後温泉/四国</strong></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="re item12">
+                            <div class="item12_container">
+                                <a href="{% url 'about_page' %}">
+                                    <img src="{% static 'img/琪琪麵包店_食_九州.jpg' %}" alt="琪琪麵包店">
+                                    <P class="item12words"><img src="{% static 'img/日本國旗.png' %}" alt="日本國旗"><strong>九州 Kyushu-食</strong></P>
+                                </a>
+                            </div>
+                            <div class="suggest">
+                                <div class="suggest_img">
+                                    <img src="{% static 'img/網紅碩哥.png' %}" alt="照片">
+                                </div>
+                                <div class="suggest_words">
+                                    <p class="re_date"><strong>2018/1/10</strong></p>
+                                    <a href="{% url 'about_page' %}">
+                                        <p class="re_content12"><strong>訪れる価値のあるお店。
+                            </strong>
+                                        </p>
+                                    </a>
+                                    <p class="re_address12"><strong>
+                                    ＃キキベーカリー/九州</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recommend_pages">
+                    <i class="fas fa-caret-left fa-2x"></i>
+                    <a href="#"><span>1</span></a>
+                    <a href="#"><span class="blue">2</span></a>
+                    <a href="#"><span class="blue">3</span></a>
+                    <i class="fas fa-caret-right fa-2x"></i>
+                </div>
+            </div>
+        </div>
+
+
+        <!--  trips_fans -->
+        <div id="trips_fans">
+            <div class="container">
+                <h2>となりのトトロ</h2>
+            </div>
+        </div>
+
+
+        <!-- trips_arrange -->
+        <div id="trips_arrange">
+            <!-- <div class="container"> -->
+            <div class="item_groups">
+                <div class="arrange_groups">
+                    <div class="arrange_item">
+                        <p><strong>選別動漫</strong></p>
+                        <select class="animations">
+                        <option value="1"  selected><p>天空の城</p></option>
+                        <option value="2">トトロ</option>
+                        <option value="3">ポニョ</option>
+                        <option value="4">魔法の王女</option>
+                        <option value="5">魔女の宅急便</option>
+                        <option value="6">隠された少女</option>
+                        <option value="7">風が吹く</option>
+                        <option value="8">心の谷</option>
+                        </select>
+                    </div>
+                    <div class="arrange_address">
+                        <p><strong>地域を選択</strong></p>
+                        <select class="address">
+                        <option value="1"  selected>本州</option>
+                        <option value="2">北海道</option>
+                        <option value="3">九州</option>
+                        <option value="4">四国</option>
+                        </select>
+                    </div>
+                    <div class="arrange_type">
+                        <p><strong>タイプを選択</strong></p>
+                        <select class="types">
+                        <option value="1"  selected>食</option>
+                        <option value="2">行</option>
+                        <option value="3">人</option>
+                        <option value="4">樂</option>
+                        </select>
+                    </div>
+                    <div class="arrange_search">
+                        <p><strong>
+                                    キーワード検索</strong></p>
+                        <input type="text" name="">
+                    </div>
+                </div>
+                <div class="arrange_pages">
+                    <span>1</span>
+                    <span>-</span>
+                    <span>12</span>
+                    <span>of</span>
+                    <span>50</span>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- trips -->
+        <div data-aos="fade-up" data-aos-duration="1000">
+            <div id="trips">
+                <div class="container">
+                    <div class="item_groups">
+                        <a href="recommend2.html">
+                            <div class="list5">
+                                <p class="tr list5_word"><strong>深津屋</strong></p>
+                                <div class="list list5_content">
+                                    <img src="{% static 'img/日本國旗.png' %}" alt="日本國旗">
+                                    <p><strong>本州#樂</strong></p>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="recommend2.html">
+                            <div class="list6">
+                                <p class="tr list6_word"><strong>鞆の港口</strong></p>
+                                <div class="list list6_content">
+                                    <img src="{% static 'img/日本國旗.png' %}" alt="日本國旗">
+                                    <p><strong>本州#行</strong></p>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="recommend2.html">
+                            <div class="list7">
+                                <p class="tr list7_word"><strong>坂桜公園</strong></p>
+                                <div class="list list7_content">
+                                    <img src="{% static 'img/日本國旗.png' %}" alt="日本國旗">
+                                    <p><strong>本州#樂</strong></p>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="recommend2.html">
+                            <div class="list8">
+                                <p class="tr list8_word"><strong>さくらヒルサークル</strong></p>
+                                <div class="list list8_content">
+                                    <img src="{% static 'img/日本國旗.png' %}" alt="日本國旗">
+                                    <p><strong>本州#樂</strong></p>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="recommend2.html">
+                            <div class="list9">
+                                <p class="tr list9_word"><strong>ワンピンゲストハウス</strong></p>
+                                <div class="list list9_content">
+                                    <img src="{% static 'img/日本國旗.png' %}" alt="日本國旗">
+                                    <p><strong>北海道#人</strong></p>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="recommend2.html">
+                            <div class="list10">
+                                <p class="tr list10_word"><strong>道後溫泉</strong></p>
+                                <div class="list list10_content">
+                                    <img src="{% static 'img/日本國旗.png' %}" alt="日本國旗">
+                                    <p><strong>四國#人</strong></p>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="recommend2.html">
+                            <div class="tr list11">
+                                <p class="list11_word"><strong>天守閣</strong></p>
+                                <div class="list list11_content">
+                                    <img src="{% static 'img/日本國旗.png' %}" alt="日本國旗">
+                                    <p><strong>四國#樂</strong></p>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="recommend2.html">
+                            <div class="tr list13">
+                                <p class="list13_word"><strong>白雲雲水峡</strong></p>
+                                <div class="list list13_content">
+                                    <img src="{% static 'img/日本國旗.png' %}" alt="日本國旗">
+                                    <p><strong>九州#樂</strong></p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="trips_pages">
+                        <i class="fas fa-caret-left fa-2x"></i>
+                        <a href="#"><span>1</span></a>
+                        <a href="#"><span class="blue">2</span></a>
+                        <a href="#"><span class="blue">3</span></a>
+                        <i class="fas fa-caret-right fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% include "partials/search_icon.html" %}
+    {% include "partials/search_sidebar.html" %}
+{% endblock %}

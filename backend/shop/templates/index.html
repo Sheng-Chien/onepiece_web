@@ -1,0 +1,355 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}漫遊日本 | Rondo Japan{% endblock %}
+
+{% block page_css %}
+    <link rel="stylesheet" type="text/css" href="{% static 'css/index.css' %}">
+{% endblock %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+{% endblock %}
+
+{% block content %}
+    <!-- banner -->
+    <div id="banner">
+        <div class="banner video">
+            <iframe width="1200" height="315" src="https://www.youtube.com/embed/TZMoQjvoICE?si=7OO4-wWodcN2Fuv-" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <div class="banner_cover"></div>
+            <div class="banner_words"><strong>宮崎駿と一緒に旅しよう</strong></div>
+        </div>
+    </div>
+    <!-- aboutjapan -->
+    <div id="aboutjapan">
+        <div class="container">
+            <div data-aos="fade-up" data-aos-duration="3000">
+                <h2><strong>日本について<img src="{% static 'img/日本國旗.png' %}" alt="日本國旗"></strong></h2>
+            </div>
+            <div class="item_groups">
+                <div data-aos="fade-up" data-aos-duration="3000">
+                    <div class="about_words">
+                        <p><strong>日本は通称日本と呼ばれ、東アジアの島国であり、日本列島、琉球列島、伊豆小笠原諸島を含む6,852の島からなり、面積は約378,000平方キロメートルです。アジア最大の先進国です。国土全体は、太平洋、オホーツク海、東シナ海に囲まれ、西は朝鮮半島、ロシア極東、北東は千島列島、南西は中国本土の東部に接しています。人口は1億2,600万人で、世界のすべての国の中で11位であり、すべての先進国の中で米国に次いで2番目です。</strong></p>
+                    </div>
+                </div>
+                <div data-aos="fade-down" data-aos-easing="linear" data-aos-duration="1000">
+                    <div class="about_img">
+                        <div class="north_island2">
+                            <p class="north2_word">北海道</p>
+                            <div class="north_island">
+                                <p class="north_word">
+                                    <a href="{% url 'about_miyazaki' %}#countries_north" class="north"></a>
+                                    北海道
+                                </p>
+                            </div>
+                        </div>
+                        <div class="main_island2">
+                            <p class="main2_word">本州</p>
+                            <div class="main_island">
+                                <p class="main_word">
+                                    <a href="{% url 'about_miyazaki' %}#countries_main" class="main"></a>
+                                    本州
+                                </p>
+                            </div>
+                        </div>
+                        <div class="south_island2">
+                            <p class="south2_word">四國</p>
+                            <div class="south_island">
+                                <p class="south_word">
+                                    <a href="{% url 'about_miyazaki' %}#countries_south" class="south"></a>
+                                    四國
+                                </p>
+                            </div>
+                        </div>
+                        <div class="west_island2">
+                            <p class="west2_word">九州</p>
+                            <div class="west_island">
+                                <p class="west_word">
+                                    <a href="{% url 'about_miyazaki' %}#countries_west" class="west"></a>
+                                    九州
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- likeanimation -->
+    <div id="likeanimation">
+        <div class="container">
+            <div class="like_words">
+                <h2><strong>古典的な引用</strong></h2>
+                <p><strong>
+        子供のように怒鳴ることができなくなったのはいつですか。心の小さな感情が山のように溢れ出るまで山のように積もりました。いつまでも子供のようであるほうがいい。</strong></p>
+            </div>
+        </div>
+    </div>
+    <!-- roles -->
+    <div id="role">
+        <div></div>
+    </div>
+
+    <div id="role_phone">
+        <img src="{% static 'img/宮崎駿背景圖.png' %}" alt="">
+    </div>
+    <!-- swipercard -->
+    <div id="animations">
+        <h2><strong>あなたのお気に入りの宮崎駿？</strong></h2>
+    </div>
+    <div class="container">
+        <div class="swiper-container swiper_container1">
+            <div class="swiper-wrapper swiper_wrapper1">
+                <div class="swiper-slide swiper_slide1" style="background-image:url({% static 'img/動漫圖片/天空之城.png' %})" onclick="location.href='{% url 'about_miyazaki' %}#countries_main';"></div>
+                <div class="swiper-slide swiper_slide1" style="background-image:url({% static 'img/動漫圖片/龍貓.png' %})" onclick="location.href='{% url 'about_miyazaki' %}#countries_main';"></div>
+                <div class="swiper-slide swiper_slide1" style="background-image:url({% static 'img/動漫圖片/小波妞.png' %})" onclick="location.href='{% url 'about_miyazaki' %}#countries_main';"></div>
+                <div class="swiper-slide swiper_slide1" style="background-image:url({% static 'img/動漫圖片/魔法公主.jpg' %})" onclick="location.href='{% url 'about_miyazaki' %}#countries_west';"></div>
+                <div class="swiper-slide swiper_slide1" style="background-image:url({% static 'img/動漫圖片/魔女宅急便.jpg' %})" onclick="location.href='{% url 'about_miyazaki' %}#countries_west';"></div>
+                <div class="swiper-slide swiper_slide1" style="background-image:url({% static 'img/動漫圖片/千尋動漫圖.png' %})" onclick="location.href='{% url 'about_miyazaki' %}#countries_south';"></div>
+                <div class="swiper-slide swiper_slide1" style="background-image:url({% static 'img/動漫圖片/風起.png' %})" onclick="location.href='{% url 'about_miyazaki' %}#countries_north';"></div>
+                <div class="swiper-slide swiper_slide1" style="background-image:url({% static 'img/動漫圖片/心之谷.png' %})" onclick="location.href='{% url 'about_miyazaki' %}#countries_main';"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- recommend -->
+    <div data-aos="zoom-in" data-aos-duration="2000" data-aos-offset="60px">
+        <div id="recommend">
+            <div class="container">
+                <h2><strong>宮殿ファンにおすすめ</strong></h2>
+                <div class="item_groups">
+                    <div class="re item1">
+                        <div class="item1_container">
+                            <a href="{% url 'about_page' %}">
+                                <img src="{% static 'img/風景九州_琪琪麵包店.png' %}" alt="琪琪麵包店">
+                            </a>
+                            <a href="{% url 'about_page' %}">
+                                <P class="item1words"><img src="{% static 'img/日本國旗.png' %}" alt="日本國旗"><strong>九州 Kyushu</strong></P>
+                            </a>
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="suggest">
+                            <img src="{% static 'img/網紅碩哥.png' %}" alt="照片">
+                            <div class="suggest_words">
+                                <p class="re_date"><strong>2018/12/12</strong></p>
+                                <a href="{% url 'about_page' %}">
+                                    <p class="re_content1"><strong>
+                        料理は美味しくて楽しいので。
+                        </strong>
+                                    </p>
+                                </a>
+                                <p class="re_address1"><strong>
+                            ＃琪琪ベーカリー/九州</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="re item2">
+                        <div class="item2_container">
+                            <a href="{% url 'about_page' %}">
+                                <img src="{% static 'img/風景九州_白谷雲水峽1.jpg' %}" alt="白雲谷水峽">
+                            </a>
+                            <a href="{% url 'about_page' %}">
+                                <P class="item2words"><img src="{% static 'img/日本國旗.png' %}" alt="日本國旗"><strong>九州 Kyushu</strong></P>
+                            </a>
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="suggest">
+                            <img src="{% static 'img/網紅碩哥.png' %}" alt="照片">
+                            <div class="suggest_words">
+                                <p class="re_date"><strong>2018/12/18</strong></p>
+                                <a href="{% url 'about_page' %}">
+                                    <p class="re_content2"><strong>遊ぶのに適した場所。
+                        </strong>
+                                    </p>
+                                </a>
+                                <p class="re_address2"><strong>
+                            ＃白雲雲水峡/九州</strong></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="re item3">
+                        <div class="item3_container">
+                            <a href="{% url 'about_page' %}">
+                                <img src="{% static 'img/風景北海道_萬平旅館.jpg' %}" alt="萬平旅館">
+                            </a>
+                            <a href="{% url 'about_page' %}">
+                                <P class="item3words"><img src="{% static 'img/日本國旗.png' %}" alt="日本國旗"><strong>北海道 Hokkaido</strong></P>
+                            </a>
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="suggest">
+                            <img src="{% static 'img/網紅碩哥.png' %}" alt="照片">
+                            <div class="suggest_words">
+                                <p class="re_date"><strong>2018/12/10</strong></p>
+                                <a href="{% url 'about_page' %}">
+                                    <p class="re_content3"><strong>住むのに適した場所。
+                        </strong>
+                                    </p>
+                                </a>
+                                <p class="re_address3"><strong>
+                            ＃
+                            ワンピンゲストハウス/北海道</strong></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="re item4">
+                        <div class="item4_container">
+                            <a href="{% url 'about_page' %}">
+                                <img src="{% static 'img/風景四國_王子酒店4.png' %}" alt="王子酒店">
+                            </a>
+                            <a href="{% url 'about_page' %}">
+                                <P class="item4words"><img src="{% static 'img/日本國旗.png' %}" alt="日本國旗"><strong>四国 Shikoku</strong></P>
+                            </a>
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="suggest">
+                            <img src="{% static 'img/網紅碩哥.png' %}" alt="照片">
+                            <div class="suggest_words">
+                                <p class="re_date"><strong>2018/12/05</strong></p>
+                                <a href="{% url 'about_page' %}">
+                                    <p class="re_content4"><strong>
+                            美味しい夕食をいただきました。
+                        </strong>
+                                    </p>
+                                </a>
+                                <p class="re_address4"><strong>
+                            ＃プリンスホテル/四国</strong></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="re item5">
+                        <div class="item5_container">
+                            <a href="{% url 'about_page' %}"><img src="{% static 'img/風景四國銀山溫泉.jpg' %}" alt="銀山溫泉"></a>
+                            <a href="{% url 'about_page' %}">
+                                <P class="item5words"><img src="{% static 'img/日本國旗.png' %}" alt="日本國旗"><strong>四国 Shikoku</strong></P>
+                            </a>
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="suggest">
+                            <img src="{% static 'img/網紅碩哥.png' %}" alt="照片">
+                            <div class="suggest_words">
+                                <p class="re_date"><strong>2018/12/18</strong></p>
+                                <a href="{% url 'about_page' %}">
+                                    <p class="re_content5"><strong>
+                                素晴らしいスパ。
+                        </strong>
+                                    </p>
+                                </a>
+                                <p class="re_address5"><strong>
+                            ＃銀山温泉/四国</strong></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="re item6">
+                        <div class="item6_container">
+                            <a href="{% url 'about_page' %}"><img src="{% static 'img/風景草壁家_本州.jpg' %}" alt="草壁家"></a>
+                            <a href="{% url 'about_page' %}">
+                                <p class="item6words"><img src="{% static 'img/日本國旗.png' %}" alt="日本國旗"><strong>本州 Honshu</strong></p>
+                            </a>
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="suggest">
+                            <img src="{% static 'img/網紅碩哥.png' %}" alt="照片">
+                            <div class="suggest_words">
+                                <p class="re_date"><strong>2018/12/20</strong></p>
+                                <a href="{% url 'about_page' %}">
+                                    <p class="re_content6"><strong>
+                                プレイする価値のある素晴らしいシーン。
+                        </strong>
+                                    </p>
+                                </a>
+                                <p class="re_address6"><strong>
+                            #草壁家/本州</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- hotspots -->
+    <div data-aos="fade-up" data-aos-duration="2000">
+        <div id="hotspots">
+            <div class="container">
+                <h2><strong>
+                宮崎駿ホットスポット</strong></h2>
+                <div class="item_groups">
+                    <a href="https://www.instagram.com/explore/tags/%E5%AE%AE%E5%B4%8E%E9%A7%BF/">
+                        <div class="hotimg1">
+                            <img src="{% static 'img/風景宮崎駿大時鐘1.png' %}" alt="bigbang" width="250px" height="250px">
+                            <i class="fab fa-instagram fa-2x"></i>
+                        </div>
+                    </a>
+                    <a href="https://www.instagram.com/explore/tags/%E5%AE%AE%E5%B4%8E%E9%A7%BF/">
+                        <div class="hotimg2">
+                            <img src="{% static 'img/風景東京三省堂鍋爐爺爺.jpg' %}" alt="bigbang" width="250px" height="250px">
+                            <i class="fab fa-instagram fa-2x"></i>
+                        </div>
+                    </a>
+                    <a href="https://www.instagram.com/explore/tags/%E5%AE%AE%E5%B4%8E%E9%A7%BF/">
+                        <div class="hotimg3">
+                            <img src="{% static 'img/風景九州_白谷雲水峽1.jpg' %}" alt="bigbang" width="250px" height="250px">
+                            <i class="fab fa-instagram fa-2x"></i>
+                        </div>
+                    </a>
+                    <a href="https://www.instagram.com/explore/tags/%E5%AE%AE%E5%B4%8E%E9%A7%BF/">
+                        <div class="hotimg4">
+                            <img src="{% static 'img/風景九州_琪琪麵包店.png' %}" alt="bigbang" width="250px" height="250px">
+                            <i class="fab fa-instagram fa-2x"></i>
+                        </div>
+                    </a>
+                    <a href="https://www.instagram.com/explore/tags/%E5%AE%AE%E5%B4%8E%E9%A7%BF/">
+                        <div class="hotimg5">
+                            <img src="{% static 'img/風景北海道_萬平旅館.jpg' %}" alt="bigbang" width="250px" height="250px">
+                            <i class="fab fa-instagram fa-2x"></i>
+                        </div>
+                    </a>
+                    <a href="https://www.instagram.com/explore/tags/%E5%AE%AE%E5%B4%8E%E9%A7%BF/">
+                        <div class="hotimg6">
+                            <img src="{% static 'img/風景四國_王子酒店4.png' %}" alt="bigbang" width="250px" height="250px">
+                            <i class="fab fa-instagram fa-2x"></i>
+                        </div>
+                    </a>
+                    <a href="https://www.instagram.com/explore/tags/%E5%AE%AE%E5%B4%8E%E9%A7%BF/">
+                        <div class="hotimg7">
+                            <img src="{% static 'img/風景琪琪小舖圖片1.gif' %}" alt="bigbang" width="250px" height="250px">
+                            <i class="fab fa-instagram fa-2x"></i>
+                        </div>
+                    </a>
+                    <a href="https://www.instagram.com/explore/tags/%E5%AE%AE%E5%B4%8E%E9%A7%BF/">
+                        <div class="hotimg8">
+                            <img src="{% static 'img/風景四國銀山溫泉.jpg' %}" alt="bigbang" width="250px" height="250px">
+                            <i class="fab fa-instagram fa-2x"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_scripts %}
+    <script>
+        var swiper = new Swiper('.swiper_container1', {
+            effect: 'cube',
+            grabCursor: true,
+            autoplay: {
+                delay: 3000,
+            },
+            cubeEffect: {
+                shadow: true,
+                slideShadows: true,
+                shadowOffset: 20,
+                shadowScale: 0.94,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+            },
+        });
+    </script>
+{% endblock %}

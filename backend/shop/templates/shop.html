@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}通販（つうはん）| 漫遊日本{% endblock %}
+
+{% block page_css %}
+    <link rel="stylesheet" type="text/css" href="{% static 'css/shop.css' %}">
+{% endblock %}
+
+{% block content %}
+    <!-- banner -->
+    <div id="banner">
+        <div class="banner image">
+            <div class="banner_words"><strong>通販（つうはん）</strong></div>
+        </div>
+    </div>
+
+    {# Rendered by shop.js via fetch("/api/products/") once step 6/7 wires up the cart API. #}
+    <!-- products list -->
+    <div class="productsContainer">
+        <!-- 商城三步驟
+        1.儲存資料 (現在改成從 /api/products/ 拿 Django/MySQL 的資料)
+        2.渲染到HTML
+        3.增加功能
+        -->
+    </div>
+{% endblock %}
+
+{% block extra_scripts %}
+    {# type="module" because shop.js uses ES module `import`/`fetch`. #}
+    <script type="module" src="{% static 'js/shop.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,536 @@
+* {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    text-decoration: none;
+    font-family: "黑體";
+}
+
+.item_groups {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.wrap {
+    max-width: 1920px;
+    margin: 0 auto;
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+body {
+    background-image: url(img/漫畫一.png);
+}
+
+
+/* nav */
+
+#nav {
+    width: 100%;
+    /* min-width       : 1200px; */
+    /* background-color: rgba(255, 0, 0, 0.3); */
+    margin: 0 auto;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0)14%, rgba(255, 85, 78, 0.3)40%);
+    background: -moz-linear-gradient(90deg, rgba(0, 0, 0, 0)14%, rgba(255, 85, 78, 0.3)40%);
+    background: -webkit-linear-gradient(90deg, rgba(0, 0, 0, 0)14%, rgba(255, 85, 78, 0.3)40%);
+    background: -o-linear-gradient(90deg, rgba(0, 0, 0, 0)14%, rgba(255, 85, 78, 0.3)40%);
+}
+
+.logo img {
+    height:80px;
+    width: 80px;
+    vertical-align: middle;
+}
+
+#nav .items {
+    width: 1000px;
+}
+
+#nav .items ul {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.cartAmount{
+    color:white;
+    background-color: black;
+}
+
+
+ 
+
+#nav .icons i {
+    width: 100px;
+    display: flex;
+    color: white;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#nav .icons i:hover {
+    color: red;
+}
+
+#nav .bottom_line1 strong,
+#nav .bottom_line2 strong,
+#nav .bottom_line3 strong,
+#nav .bottom_line4 strong {
+    /* border:2px solid yellow; */
+    padding-bottom: 3px;
+    color: white;
+    text-decoration: none;
+    position: relative;
+}
+
+#nav .bottom_line2 {
+    transform: translateX(10%);
+}
+
+#nav .bottom_line3 {
+    transform: translateX(20%);
+}
+
+#nav .bottom_line4 strong::after {
+    content: "";
+    position: absolute;
+    display: block;
+    left: 0;
+    bottom: -20%;
+    background-color: white;
+    height: 3px;
+    width: 100%;
+}
+
+#nav .bottom_line1 strong::after,
+#nav .bottom_line2 strong::after,
+#nav .bottom_line3 strong::after {
+    content: "";
+    position: absolute;
+    display: block;
+    left: 0;
+    bottom: -20%;
+    background-color: white;
+    height: 3px;
+    width: 0px;
+    transition: width .5s;
+}
+
+#nav .bottom_line1 a:hover strong::after,
+#nav .bottom_line2 a:hover strong::after,
+#nav .bottom_line3 a:hover strong::after {
+    width: 100%;
+}
+
+#nav .icons {
+    width: 100px;
+    display: flex;
+    color: white;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#nav .nav strong {
+    font-size: 20px;
+}
+
+#nav li img{
+    height: 75px;
+    width: 75px;
+}
+
+.hb {
+    cursor: pointer;
+    border: 2px solid pink;
+    width: 40px;
+    height: 40px;
+    position: fixed;
+    background-color: pink;
+    top: 10px;
+    right: 10px;
+    z-index: 99;
+    display: none;
+    border-radius: 25%;
+    transform: scale(1);
+    transition: border-radius .2s, transform .2s .2s cubic-bezier(.54, 1.51, .61, -0.26);
+}
+
+.hb span {
+    width: 36px;
+    height: 5px;
+    border-radius: 5px;
+    background-color: #fff;
+    display: block;
+    top: 0;
+    right: 0;
+    left: 0;
+    bottom: 0;
+    position: absolute;
+    margin: auto;
+    transition: .2s;
+}
+
+.hb span:first-child {
+    transform: translateY(-6px);
+}
+
+.hb span:last-child {
+    transform: translateY(6px);
+}
+
+#menu-control {
+    display: none;
+}
+
+#menu-control:checked~.hb {
+    background-color: pink;
+    border-radius: 50%;
+    transform: scale(1.2);
+}
+
+#menu-control:checked~.hb span:nth-child(2) {
+    display: none;
+}
+
+#menu-control:checked~.hb span:first-child {
+    transform: translateY(0px) rotate(45deg);
+}
+
+#menu-control:checked~.hb span:last-child {
+    transform: translateY(0px) rotate(135deg);
+}
+
+.nav1 {
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(255, 85, 78, 0.5)5%);
+    background: -moz-linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(255, 85, 78, 0.5)5%);
+    background: -webkit-linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(255, 85, 78, 0.5)5%);
+    background: -o-linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(255, 85, 78, 0.5)5%);
+    transition: 1s;
+}
+
+.nav1 a {
+    display: block;
+    text-decoration: none;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    text-shadow: 5px 5px 5px .5;
+    padding: 10px 20px;
+    border-bottom: 1px dotted #666;
+}
+
+#menu-control:checked~.nav1 {
+    max-height: calc(100vh - 60px);
+}
+
+
+/* banner */
+
+#banner .image {
+    background-image: url(img/商城封面圖.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    /* min-width       : 1200px; */
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+
+
+#banner .banner_words {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 300px;
+    height: 100px;
+    color: white;
+    font-size: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background-color: rgba(240, 128, 128, 0.6);
+}
+
+
+/* question */
+
+.productsContainer {
+    /* border: 1px solid red; */
+    width: 930px;
+    margin:10px auto;
+    border:2px black solid;
+    display:flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    /* background-color: green; */
+    /* border          : 1px solid red; */
+    /* border-radius   : 50px; */
+}
+.products{
+    width:200px; 
+}
+
+.products img{
+    width:200px;
+    height:250px;
+}
+
+.oneContent img{
+    width:80px;
+    height:30px;
+}
+
+.oneContent{
+    display:flex;
+    justify-content: space-between;
+
+}
+
+
+
+
+/* footer */
+
+#footer {
+    margin: 0 auto;
+    padding: 20px 0;
+    background-color: #ccc;
+}
+
+#footer .item_group {
+    text-align: center;
+    color: white;
+}
+
+#footer .icon_groups {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    padding: 5px 0;
+}
+
+#footer .footer_phone,
+.footer_address {
+    padding: 5px;
+}
+
+#footer .footer_phone i,
+.footer_address i {
+    display: inline-block;
+    transform: translateX(-50%);
+}
+
+#footer .footer_phone span,
+.footer_address span {
+    font-size: 20px;
+}
+
+#footer p {
+    padding-top: 5px;
+}
+
+
+/* up_icon */
+
+@keyframes up_down {
+    0% {
+        transform: translateY(0%);
+    }
+    33%,
+    66% {
+        transform: translateY(5%);
+    }
+    50% {
+        transform: translateY(0%);
+    }
+    100% {
+        transform: translateY(0%);
+    }
+}
+
+#up_icon .item_groups img {
+    /* background-image:url(img/琪琪去背.png);
+    height:500px;
+    width:500px; */
+    position: fixed;
+    bottom: 5px;
+    right: 5px;
+    animation-name: up_down;
+    animation-duration: 5s;
+    animation-iteration-count: infinite;
+    z-index: 99;
+}
+
+@media screen and (max-width:1050px) {
+    #nav .icons i {
+        border: 1px solid red;
+        margin-left: 200%;
+        display: flex;
+        color: white;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+@media screen and (max-width:1017px) {
+    #nav .icons i {
+        display: none;
+    }
+    #nav .items ul {
+        display: none;
+    }
+    .hb {
+        cursor: pointer;
+        border: 2px solid pink;
+        width: 40px;
+        height: 40px;
+        position: fixed;
+        background-color: pink;
+        top: 10px;
+        right: 10px;
+        z-index: 99;
+        display: block;
+        border-radius: 25%;
+        transform: scale(1);
+        transition: border-radius .2s, transform .2s .2s cubic-bezier(.54, 1.51, .61, -0.26);
+    }
+    .nav1 {
+        text-align: center;
+    }
+}
+
+@media screen and (max-width:991px) {
+    #banner .banner_words {
+        width: 250px;
+        height: 80px;
+        font-size: 23px;
+    }
+    .hb {
+        top: 10px;
+    }
+    #up_icon .item_groups img {
+        height: 130px;
+        width: 130px;
+    }
+}
+
+@media screen and (max-width:767px) {
+    #nav img {
+        height: 80px;
+        width: 80px;
+    }
+    .hb {
+        top: 10px;
+    }
+    #banner {
+        display: none;
+    }
+    #banner_phone {
+        display: block;
+    }
+    #banner_phone img {
+        width: 100%;
+    }
+    #question .container {
+        /* border: 1px solid red; */
+        width: 100%;
+        height: 400px;
+        /* background-color: green; */
+        /* border          : 1px solid red; */
+        /* border-radius   : 50px; */
+    }
+    #question .test_area .question1 {
+        /* background-color: white; */
+        text-align: center;
+        font-size: 16px;
+        /* border          : 1px solid red; */
+    }
+    #nav img {
+        height: 80px;
+        width: 80px;
+    }
+}
+
+@media screen and (max-width:500px) {
+    #nav img {
+        height: 60px;
+        width: 60px;
+    }
+    .hb {
+        top: 10px;
+        width: 30px;
+        height: 30px;
+    }
+    .hb span {
+        width: 30px;
+    }
+    #banner .banner_words {
+        width: 180px;
+        height: 60px;
+        font-size: 16x;
+    }
+    #up_icon .item_groups img {
+        height: 100px;
+        width: 100px;
+    }
+    #question .question1 h2 {
+        font-size: 16px;
+    }
+    #question .question1 p {
+        font-size: 15px;
+    }
+    #question .choice_button .confirm {
+        border: 1px solid green;
+        background-color: white;
+        color: green;
+        font-size: 16px;
+        text-align: center;
+        width: 70px;
+        border-radius: 50px;
+        box-shadow: 3px 3px 3px green;
+        transform: translateX(-10%);
+    }
+    #question .choice_button .cancel {
+        border: 1px solid red;
+        background-color: white;
+        color: red;
+        font-size: 16px;
+        text-align: center;
+        width: 70px;
+        border-radius: 50px;
+        box-shadow: 3px 3px 3px red;
+    }
+    #answer_words h2 {
+        font-size: 35px;
+        transform: translateY(150%);
+    }
+    #footer .footer_phone i,
+    .footer_address i {
+        display: inline-block;
+        transform: translateX(-50%);
+        font-size: 16px;
+    }
+    #footer .footer_phone span,
+    .footer_address span {
+        font-size: 16px;
+    }
+}

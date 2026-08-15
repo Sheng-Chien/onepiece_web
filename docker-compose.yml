@@ -1,0 +1,26 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: onepiece-mysql
+    # 讓 Docker Desktop / 系統重開機後容器自動被帶起來，
+    # 不用再手動下 `docker start onepiece-mysql`。
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: onepiece_shop
+      MYSQL_USER: onepiece_user
+      MYSQL_PASSWORD: onepiece_password
+    ports:
+      - "3306:3306"
+    volumes:
+      # 資料庫檔案存到 named volume，`docker compose down`（不加 -v）
+      # 或容器重建都不會遺失資料。
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mysql_data:

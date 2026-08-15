@@ -1,0 +1,43 @@
+{% load static %}
+{# Shared top navigation bar, used by every page via {% include "partials/nav.html" %}. #}
+{# Extracted during the Django migration: every legacy HTML page had a near-identical #}
+{# copy/paste of this markup, so this is now the single source of truth. #}
+<div id="nav">
+    <div class="container">
+        <div class="item_groups">
+            <div class="nav logo">
+                <a href="{% url 'index' %}"><img src="{% static 'img/Logo圖.png' %}" alt="logo"></a>
+            </div>
+            <div class="nav items">
+                <ul>
+                    <li class="bottom_line1"><a href="{% url 'about_miyazaki' %}"><strong>宮崎駿について</strong></a></li>
+                    <li class="bottom_line2"><a href="{% url 'trips_page' %}"><strong>となりのトトロ</strong></a></li>
+                    <li class="bottom_line3"><a href="{% url 'recommend_page' %}"><strong>宮殿ファンにおすすめ</strong></a></li>
+                    <li class="bottom_line4"><a href="{% url 'shop_page' %}"><strong>通販（つうはん）</strong></a></li>
+                    <li>
+                        <a href="{% url 'checkout_page' %}"><img src="{% static 'img/去背購物車.png' %}" alt="購物車"></a>
+                        {# Filled in by the cart-count JS added in step 6/7 (fetches /api/cart/). #}
+                        <strong class="cartAmount">0</strong>
+                    </li>
+                </ul>
+            </div>
+            <div class="nav icons">
+                <a href="{% url 'love_page' %}"><i class="fas fa-heart"></i></a>
+            </div>
+        </div>
+        <!-- ham (mobile hamburger menu) -->
+        <input type="checkbox" name="" id="menu-control">
+        <label class="hb" for="menu-control">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+        <div class="nav1">
+            <a href="{% url 'about_miyazaki' %}">宮崎駿について</a>
+            <a href="{% url 'trips_page' %}">となりのトトロ</a>
+            <a href="{% url 'recommend_page' %}">宮殿ファンにおすすめ</a>
+            <a href="{% url 'shop_page' %}">通販（つうはん）</a>
+            <a href="{% url 'love_page' %}">私のお気に入り</a>
+        </div>
+    </div>
+</div>

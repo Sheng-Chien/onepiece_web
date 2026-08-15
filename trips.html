@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel=stylesheet type="text/css" href="trips.css">
+    <script src="https://kit.fontawesome.com/05c128ff7b.js" crossorigin="anonymous"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="nav">
+        <div class="container">
+            <div class="item_groups">
+                <div class="nav logo">
+                    <a href="index.html"><img src="img/Logo圖.png" alt="logo"></a>
+                </div>
+                <div class="nav items">
+                    <ul>
+                        <li class="bottom_line1"><a href="aboutM.html"><strong>宮崎駿について</strong></a></li>
+                        <li class="bottom_line2"><a href="trips.html"><strong>となりのトトロ</strong></a></li>
+                        <li class="bottom_line3"><a href="recommend.html"><strong>宮殿ファンにおすすめ</strong></a></li>
+                        <!-- <li><strong>七岐店</strong></li> -->
+                        <li class="bottom_line4"><a href="shop.html"><strong>通販（つうはん）</strong></a></li>
+                        <li><a href=""><img src="img/去背購物車.png" alt="購物車"></a><strong class="cartAmount">0</strong></li>
+                    </ul>
+
+                </div>
+                <div class="nav icons">
+                    <!-- <i class="fas fa-user-alt"></i>
+                    <i class="fas fa-shopping-cart"></i> -->
+                    <a href="love.html"><i class="fas fa-heart"></i></a>
+                </div>
+            </div>
+            <input type="checkbox" name="" id="menu-control">
+
+            <label class="hb" for="menu-control">
+        <span></span>
+        <span></span>
+        <span></span>
+    </label>
+            <div class="nav1">
+                <a href="aboutM.html">宮崎駿について</a>
+                <a href="trips.html">となりのトトロ</a>
+                <a href="recommend.html">宮殿ファンにおすすめ</a>
+                <a href="shop.html">通販（つうはん）</a>
+                <a href="love.html">私のお気に入り</a>
+
+            </div>
+        </div>
+    </div>
+    <!-- banner -->
+    <div id="banner">
+        <div class="banner image">
+
+            <div class="banner_words"><strong>となりのトトロ</strong></div>
+        </div>
+    </div>
+
+    <!-- 手機板img -->
+    <div id="banner_phone">
+        <img src="img/宮崎駿場景.jpg" alt="">
+    </div>
+
+    <!-- trips -->
+    <div data-aos="fade-up" data-aos-duration="2000">
+        <div id="trips">
+            <div class="tripstopword"><strong>となりのトトロ</strong></div>
+            <div class="container1">
+                <div class="item_group">
+                    <div class="trips_items">
+                        <p><strong>探す</strong></p>
+                        <input type="text" value="這是預設內容" placeholder="這是提示文字">
+                        <h2><strong>
+                        アニメ検索</strong></h2>
+                        <P><strong>アニメ</strong></P>
+                        <div class="tr item1">
+                            <div>
+                                <input type="checkbox" id="username" value="1" checked>
+                                <label for="username">
+                                トトロ</label>
+                            </div>
+                            <div>34</div>
+                        </div>
+                        <div class="tr item2">
+                            <div>
+                                <input type="checkbox" id="username1" value="1">
+                                <label for="username1">
+                                天空の城</label>
+                            </div>
+                            <div>18</div>
+                        </div>
+                        <div class="tr item3">
+                            <div>
+                                <input type="checkbox" id="username2" value="1">
+                                <label for="username2">
+                                ポニョ</label>
+                            </div>
+                            <div>35</div>
+                        </div>
+                        <div class="tr item4">
+                            <div>
+                                <input type="checkbox" id="username3" value="1">
+                                <label for="username3">
+                                心の谷</label>
+                            </div>
+                            <div>14</div>
+                        </div>
+                        <div class="tr item5">
+                            <div>
+                                <input type="checkbox" id="username4" value="1">
+                                <label for="username4">
+                                風が吹く</label>
+                            </div>
+                            <div>24</div>
+                        </div>
+                        <div class="tr item6">
+                            <div>
+                                <input type="checkbox" id="username5" value="1">
+                                <label for="username5">
+                                隠された少女</label>
+                            </div>
+                            <div>34</div>
+                        </div>
+                        <div class="tr item7">
+                            <div>
+                                <input type="checkbox" id="username6" value="1">
+                                <label for="username6">
+                                魔法の王女</label>
+                            </div>
+                            <div>12</div>
+                        </div>
+                        <div class="tr item8">
+                            <div>
+                                <input type="checkbox" id="username7" value="1">
+                                <label for="username7">
+                                魔女の宅急便</label>
+                            </div>
+                            <div>15</div>
+                        </div>
+                    </div>
+
+                    <div class="trips_items">
+                        <!-- <p><strong>搜尋</strong></p>
+                    <input type="text" value="這是預設內容" placeholder="這是提示文字"> -->
+                        <h2><strong>エリアで探す</strong></h2>
+                        <P><strong>
+                        ロケーション</strong></P>
+                        <div class="tr item1">
+                            <div>
+                                <input type="checkbox" id="username8" value="1" checked>
+                                <label for="username8">北海道</label>
+                            </div>
+                            <div>34</div>
+                        </div>
+                        <div class="tr item2">
+                            <div>
+                                <input type="checkbox" id="username9" value="1">
+                                <label for="username9">
+                                本州</label>
+                            </div>
+                            <div>18</div>
+                        </div>
+                        <div class="tr item3">
+                            <div>
+                                <input type="checkbox" id="username10" value="1">
+                                <label for="username10">四国</label>
+                            </div>
+                            <div>35</div>
+                        </div>
+                        <div class="tr item4">
+                            <div>
+                                <input type="checkbox" id="username11" value="1">
+                                <label for="username11">
+                                九州</label>
+                            </div>
+                            <div>14</div>
+                        </div>
+                    </div>
+
+
+                    <div class="trips_items">
+                        <!-- <p><strong>搜尋</strong></p>
+                    <input type="text" value="這是預設內容" placeholder="這是提示文字"> -->
+                        <h2><strong>
+                        カテゴリー検索</strong></h2>
+                        <P><strong>種類</strong></P>
+                        <div class="tr item1">
+                            <div>
+                                <input type="checkbox" id="username12" value="1" checked>
+                                <label for="username12">食</label>
+                            </div>
+                            <div>34</div>
+                        </div>
+                        <div class="tr item2">
+                            <div>
+                                <input type="checkbox" id="username13" value="1">
+                                <label for="username13">行</label>
+                            </div>
+                            <div>18</div>
+                        </div>
+                        <div class="tr item3">
+                            <div>
+                                <input type="checkbox" id="username14" value="1">
+                                <label for="username14">人</label>
+                            </div>
+                            <div>35</div>
+                        </div>
+                        <div class="tr item4">
+                            <div>
+                                <input type="checkbox" id="username15" value="1">
+                                <label for="username15">樂</label>
+                            </div>
+                            <div>14</div>
+                        </div>
+                        <a href="">
+                            <div class="button">
+                                <p>
+                                    確認</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+
+
+
+
+                <!-- trips_imgs -->
+
+                <div class="item_groups rwd916">
+                    <a href="recommend2.html">
+                        <div class="li list1">
+                            <!-- <div class="list1_cover"> -->
+                            <!-- <img src="img/九州_白谷雲水峡.png" alt="草壁家"> -->
+                            <p class="tr list1_word"><strong>草の壁</strong></p>
+                            <!-- </div> -->
+                            <div class="list list1_content">
+                                <img src="img/日本國旗.png" alt="日本國旗">
+                                <p><strong>本州#樂</strong></p>
+                            </div>
+                        </div>
+
+
+                        <a href="recommend2.html">
+                            <div class="li list2">
+
+                                <p class="tr list2_word"><strong>となりのトトロ</strong></p>
+
+                                <div class="list list2_content">
+                                    <img src="img/日本國旗.png" alt="日本國旗">
+                                    <p><strong>本州#樂</strong></p>
+
+                                </div>
+
+                            </div>
+                        </a>
+                        <a href="recommend2.html">
+                            <div class="li list3">
+                                <p class="tr list3_word"><strong>天空の城</strong></p>
+                                <div class="list list3_content">
+                                    <img src="img/日本國旗.png" alt="日本國旗">
+                                    <p><strong>本州#樂</strong></p>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="recommend2.html">
+                            <div class="li list4">
+                                <p class="tr list4_word"><strong>鞆の浦</strong></p>
+                                <div class="list list4_content">
+                                    <img src="img/日本國旗.png" alt="日本國旗">
+                                    <p><strong>本州#樂</strong></p>
+                                </div>
+                            </div>
+                        </a>
+
+                        <a href="recommend2.html">
+                            <div class="li list5">
+                                <p class="tr list5_word"><strong>深津屋</strong></p>
+                                <div class="list list5_content">
+                                    <img src="img/日本國旗.png" alt="日本國旗">
+                                    <p><strong>本州#樂</strong></p>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="recommend2.html">
+                            <div class="li list6">
+                                <p class="tr list6_word"><strong>鞆の港口</strong></p>
+                                <div class="list list6_content">
+                                    <img src="img/日本國旗.png" alt="日本國旗">
+                                    <p><strong>本州#行</strong></p>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="recommend2.html">
+                            <div class="li list7">
+                                <p class="tr list7_word"><strong>坂桜公園</strong></p>
+                                <div class="list list7_content">
+                                    <img src="img/日本國旗.png" alt="日本國旗">
+                                    <p><strong>本州#樂</strong></p>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="recommend2.html">
+                            <div class="li list8">
+                                <p class="tr list8_word"><strong>さくらヒルサークル</strong></p>
+                                <div class="list list8_content">
+                                    <img src="img/日本國旗.png" alt="日本國旗">
+                                    <p><strong>本州#樂</strong></p>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="recommend2.html">
+                            <div class="li list9">
+                                <p class="tr list9_word"><strong>ワンピンゲストハウス</strong></p>
+                                <div class="list list9_content">
+                                    <img src="img/日本國旗.png" alt="日本國旗">
+                                    <p><strong>北海道#人</strong></p>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="recommend2.html">
+                            <div class="li list10">
+                                <p class="tr list10_word"><strong>道後溫泉</strong></p>
+                                <div class="list list10_content">
+                                    <img src="img/日本國旗.png" alt="日本國旗">
+                                    <p><strong>四國#人</strong></p>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="recommend2.html">
+                            <div class="tr list11">
+                                <p class="list11_word"><strong>天守閣</strong></p>
+                                <div class="list list11_content">
+                                    <img src="img/日本國旗.png" alt="日本國旗">
+                                    <p><strong>四國#樂</strong></p>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="recommend2.html">
+                            <div class="tr list12">
+                                <p class="list12_word"><strong>三省堂</strong></p>
+                                <div class="list list12_content">
+                                    <img src="img/日本國旗.png" alt="日本國旗">
+                                    <p><strong>本州#樂</strong></p>
+                                </div>
+                            </div>
+                        </a>
+                        <!-- <div class="tr list13">
+                    <p class="list13_word"><strong>白雲雲水峡</strong></p>
+                    <div class="list list13_content">
+                        <img src="img/日本國旗.png" alt="日本國旗">
+                        <p><strong>九州#樂</strong></p>
+                    </div>
+                </div>
+                <div class="tr list14">
+                    <a href="recommend2.html">
+                        <p class="list14_word"><strong>由布市</strong></p>
+                    </a>
+                    <div class="list list14_content">
+                        <img src="img/日本國旗.png" alt="日本國旗">
+                        <p><strong>九州#樂</strong></p>
+                    </div>
+                </div>
+                <div class="tr list15">
+                    <p class="list15_word"><strong>
+                        キキベーカリー</strong></p>
+                    <div class="list list15_content">
+                        <img src="img/日本國旗.png" alt="日本國旗">
+                        <p><strong>九州#食</strong></p>
+                    </div>
+                </div>
+                <div class="tr list16">
+                    <p class="list16_word"><strong>となり</strong></p>
+                    <div class="list list16_content">
+                        <img src="img/日本國旗.png" alt="日本國旗">
+                        <p><strong>本州#食</strong></p>
+                    </div>
+                </div> -->
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- pagination -->
+
+    <table>
+        <ul class="pagination">
+            <li class="other">
+                <</li>
+                    <li class="one">1</li>
+                    <li class="other">2</li>
+                    <li class="other">3</li>
+                    <li class="other">4</li>
+                    <li class="other">5</li>
+                    <li class="other">6</li>
+                    <li class="other">7</li>
+                    <li class="other">8</li>
+                    <li class="other">9</li>
+                    <li class="other">10</li>
+                    <li class="other"> ></li>
+        </ul>
+    </table>
+
+
+
+    <!-- footer -->
+    <div id="footer">
+        <div class="container">
+            <div class="item_group">
+                <div class="icon_groups">
+                    <i class="fab fa-facebook-square fa-3x"></i>
+                    <i class="fab fa-twitter-square fa-3x"></i>
+                    <i class="fab fa-instagram-square fa-3x"></i>
+                </div>
+                <div class="footer_phone">
+                    <i class="fas fa-phone-alt fa-2x"></i>
+                    <span><strong>電話:(02)12345678</strong></span>
+                </div>
+                <div class="footer_address">
+                    <i class="fas fa-map-marked  fa-2x"></i>
+                    <span><strong>地址:台北市內湖區內湖路一段50號</strong></span>
+                </div>
+                <p><strong>Copyright@漫遊日本版權所有</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- up_icon -->
+    <div id="up_icon">
+        <div class="container">
+            <div class="item_groups">
+                <img src="img/至頂圖.png" alt="至頂圖" width="100" height="100">
+            </div>
+        </div>
+    </div>
+
+    <!-- search_icon -->
+    <div id="search_icon">
+        <div class="container">
+            <img src="img/動漫圖片/探す (合併).png" alt="">
+        </div>
+    </div>
+
+    <!-- cover ad -->
+    <div class="right_sidebar">
+        <div class="btn_drawer">閉じる</div>
+        <!-- trips  -->
+        <div id="trips">
+            <div class="container1">
+                <div class="item_group2">
+                    <div class="trips_items">
+                        <p><strong>探す</strong></p>
+                        <input type="text" value="這是預設內容" placeholder="這是提示文字">
+                        <h2><strong>
+                              アニメ検索</strong></h2>
+                        <P><strong>アニメ</strong></P>
+                        <div class="tr1 item11">
+                            <div>
+                                <input type="checkbox" id="username20" value="1" checked>
+                                <label for="username20">
+                                      トトロ</label>
+                            </div>
+                            <div>34</div>
+                        </div>
+                        <div class="tr1 item22">
+                            <div>
+                                <input type="checkbox" id="username21" value="1">
+                                <label for="username21">
+                                      天空の城</label>
+                            </div>
+                            <div>18</div>
+                        </div>
+                        <div class="tr1 item33">
+                            <div>
+                                <input type="checkbox" id="username22" value="1">
+                                <label for="username22">
+                                      ポニョ</label>
+                            </div>
+                            <div>35</div>
+                        </div>
+                        <div class="tr1 item44">
+                            <div>
+                                <input type="checkbox" id="username23" value="1">
+                                <label for="username23">
+                                      心の谷</label>
+                            </div>
+                            <div>14</div>
+                        </div>
+                        <div class="tr1 item55">
+                            <div>
+                                <input type="checkbox" id="username24" value="1">
+                                <label for="username24">
+                                      風が吹く</label>
+                            </div>
+                            <div>24</div>
+                        </div>
+                        <div class="tr1 item66">
+                            <div>
+                                <input type="checkbox" id="username25" value="1">
+                                <label for="username25">
+                                      隠された少女</label>
+                            </div>
+                            <div>34</div>
+                        </div>
+                        <div class="tr1 item77">
+                            <div>
+                                <input type="checkbox" id="username26" value="1">
+                                <label for="username26">
+                                      魔法の王女</label>
+                            </div>
+                            <div>12</div>
+                        </div>
+                        <div class="tr1 item88">
+                            <div>
+                                <input type="checkbox" id="username27" value="1">
+                                <label for="username27">
+                                      魔女の宅急便</label>
+                            </div>
+                            <div>15</div>
+                        </div>
+                    </div>
+
+                    <div class="trips_items">
+                        <p><strong>搜尋</strong></p>
+                        <input type="text" value="這是預設內容" placeholder="這是提示文字"> -->
+                        <h2><strong>エリアで探す</strong></h2>
+                        <P><strong>
+                              ロケーション</strong></P>
+                        <div class="tr2 item111">
+                            <div>
+                                <input type="checkbox" id="username28" value="1" checked>
+                                <label for="username28">北海道</label>
+                            </div>
+                            <div>34</div>
+                        </div>
+                        <div class="tr2 item222">
+                            <div>
+                                <input type="checkbox" id="username29" value="1">
+                                <label for="username29">
+                                      本州</label>
+                            </div>
+                            <div>18</div>
+                        </div>
+                        <div class="tr2 item333">
+                            <div>
+                                <input type="checkbox" id="username30" value="1">
+                                <label for="username30">四国</label>
+                            </div>
+                            <div>35</div>
+                        </div>
+                        <div class="tr2 item444">
+                            <div>
+                                <input type="checkbox" id="username31" value="1">
+                                <label for="username31">
+                                      九州</label>
+                            </div>
+                            <div>14</div>
+                        </div>
+                    </div>
+
+
+                    <div class="trips_items">
+                        <p><strong>搜尋</strong></p>
+                        <input type="text" value="這是預設內容" placeholder="這是提示文字">
+                        <h2><strong>
+    カテゴリー検索</strong></h2>
+                        <P><strong>種類</strong></P>
+                        <div class="tr3 item1111">
+                            <div>
+                                <input type="checkbox" id="username32" value="1" checked>
+                                <label for="username32">食</label>
+                            </div>
+                            <div>34</div>
+                        </div>
+                        <div class="tr3 item2222">
+                            <div>
+                                <input type="checkbox" id="username33" value="1">
+                                <label for="username33">行</label>
+                            </div>
+                            <div>18</div>
+                        </div>
+                        <div class="tr3 item3333">
+                            <div>
+                                <input type="checkbox" id="username34" value="1">
+                                <label for="username34">人</label>
+                            </div>
+                            <div>35</div>
+                        </div>
+                        <div class="tr3 item4444">
+                            <div>
+                                <input type="checkbox" id="username35" value="1">
+                                <label for="username35">樂</label>
+                            </div>
+                            <div>14</div>
+                        </div>
+                        <a href="">
+                            <div class="button">
+                                <p>
+                                    確認</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM 載入完成後執行
+        $(function() {
+
+            // 點擊按鈕，頁面滑到最上方
+            $("#up_icon").on("click", function(e) {
+                e.preventDefault();
+                $('html, body').animate({
+                    scrollTop: 0
+                }, 1500);
+            });
+
+        });
+
+        // DOM 載入完成之後
+        $(function() {
+
+            // 點擊
+            $("#search_icon img").on("click", function() {
+
+                // -open 的樣式切換
+
+                $('div.right_sidebar').toggleClass("-open");
+            });
+
+        });
+        $(function() {
+
+            // 點擊
+            $("div.btn_drawer").on("click", function() {
+
+                // -open 的樣式切換
+
+                $('div.right_sidebar').toggleClass("-open");
+            });
+
+        });
+        AOS.init();
+    </script>
+
+
+
+
+
+</body>
+
+</html>
