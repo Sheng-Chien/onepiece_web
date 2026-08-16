@@ -11,7 +11,7 @@ services:
       MYSQL_USER: onepiece_user
       MYSQL_PASSWORD: onepiece_password
     ports:
-      - "3306:3306"
+      - "3307:3306"
     volumes:
       # 資料庫檔案存到 named volume，`docker compose down`（不加 -v）
       # 或容器重建都不會遺失資料。
