@@ -10,10 +10,11 @@
             </div>
             <div class="nav items">
                 <ul>
-                    <li class="bottom_line1"><a href="{% url 'about_miyazaki' %}"><strong>宮崎駿について</strong></a></li>
-                    <li class="bottom_line2"><a href="{% url 'trips_page' %}"><strong>となりのトトロ</strong></a></li>
-                    <li class="bottom_line3"><a href="{% url 'recommend_page' %}"><strong>宮殿ファンにおすすめ</strong></a></li>
-                    <li class="bottom_line4"><a href="{% url 'shop_page' %}"><strong>通販（つうはん）</strong></a></li>
+                    <li class="bottom_line1"><a href="{% url 'index' %}"><strong>首頁</strong></a></li>
+                    <li class="bottom_line2"><a href="{% url 'shop_page' %}"><strong>商品</strong></a></li>
+                    <li class="bottom_line3"><a href="{% url 'recommend_page' %}"><strong>最新消息</strong></a></li>
+                    <li class="bottom_line4"><a href="{% url 'about_page' %}"><strong>關於我們</strong></a></li>
+                    <li class="bottom_line1"><a href="#footer"><strong>聯絡</strong></a></li>
                     <li>
                         <a href="{% url 'checkout_page' %}"><img src="{% static 'img/去背購物車.png' %}" alt="購物車"></a>
                         {# Filled in by the cart-count JS added in step 6/7 (fetches /api/cart/). #}
@@ -33,11 +34,12 @@
             <span></span>
         </label>
         <div class="nav1">
-            <a href="{% url 'about_miyazaki' %}">宮崎駿について</a>
-            <a href="{% url 'trips_page' %}">となりのトトロ</a>
-            <a href="{% url 'recommend_page' %}">宮殿ファンにおすすめ</a>
-            <a href="{% url 'shop_page' %}">通販（つうはん）</a>
-            <a href="{% url 'love_page' %}">私のお気に入り</a>
+            <a href="{% url 'index' %}">首頁</a>
+            <a href="{% url 'shop_page' %}">商品</a>
+            <a href="{% url 'recommend_page' %}">最新消息</a>
+            <a href="{% url 'about_page' %}">關於我們</a>
+            <a href="#footer">聯絡</a>
+            <a href="{% url 'checkout_page' %}">購物車</a>
         </div>
     </div>
 </div>

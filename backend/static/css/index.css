@@ -212,8 +212,40 @@
                     /* banner */
 
                     #banner .video {
-                        position : relative;
-                        font-size: 0;
+                        position  : relative;
+                        font-size : 0;
+                        width     : 100%;
+                        height    : 100vh;
+                        overflow  : hidden;
+                        background: #000;
+                    }
+
+                    #banner .banner-swiper,
+                    #banner .banner-swiper .swiper-wrapper,
+                    #banner .banner-swiper .swiper-slide {
+                        width : 100%;
+                        height: 100%;
+                    }
+
+                    #banner .banner-swiper .swiper-slide img {
+                        display   : block;
+                        width     : 100%;
+                        height    : 100%;
+                        object-fit: cover;
+                    }
+
+                    #banner .banner-pagination .swiper-pagination-bullet {
+                        background: #fff;
+                        opacity   : 0.6;
+                    }
+
+                    #banner .banner-pagination .swiper-pagination-bullet-active {
+                        opacity: 1;
+                    }
+
+                    #banner .banner-prev,
+                    #banner .banner-next {
+                        color: #fff;
                     }
 
                     #banner .video video {
@@ -269,6 +301,15 @@
                         transform: translateY(32%);
                     }
 
+                    #aboutjapan h2 .onepiece-logo {
+                        height     : 100px;
+                        width      : auto;
+                        max-width  : 320px;
+                        object-fit : contain;
+                        margin-left: 12px;
+                        transform  : translateY(18%);
+                    }
+
                     #aboutjapan h2 {
                         text-align: center;
                         font-size : 50px;
@@ -276,6 +317,38 @@
 
                     #aboutjapan p {
                         font-size: 20px;
+                    }
+
+                    #aboutjapan .character_title {
+                        padding-top: 60px;
+                    }
+
+                    #aboutjapan .character_cards {
+                        display        : flex;
+                        justify-content: center;
+                        align-items    : flex-start;
+                        flex-wrap      : wrap;
+                        gap            : 32px;
+                        padding        : 40px 0 0;
+                    }
+
+                    #aboutjapan .character_card {
+                        width     : 280px;
+                        text-align: center;
+                    }
+
+                    #aboutjapan .character_card img {
+                        display    : block;
+                        width      : 100%;
+                        height     : 420px;
+                        object-fit : contain;
+                        transform  : none;
+                    }
+
+                    #aboutjapan .character_card h3 {
+                        margin-top : 16px;
+                        text-align : center;
+                        font-size  : 24px;
                     }
 
                     #aboutjapan .item_groups {
@@ -1359,9 +1432,21 @@
                             background         : -o-linear-gradient(90deg, rgba(0, 0, 0, 0)15%, rgba(255, 85, 78, 0.3));
                         }
 
+                        #banner .video {
+                            width : 100%;
+                            height: 100vh;
+                        }
+
+                        #banner .banner-swiper,
+                        #banner .banner-swiper .swiper-slide,
+                        #banner .banner-swiper .swiper-slide img {
+                            width : 100%;
+                            height: 100%;
+                        }
+
                         #banner .video video {
                             width     : 100%;
-                            height    : auto;
+                            height    : 100vh;
                             overflow  : hidden;
                             z-index   : 0;
                             object-fit: fill;
@@ -1473,6 +1558,20 @@
                             width    : 60px;
                             display  : inline-block;
                             transform: translateY(32%);
+                        }
+
+                        #aboutjapan .character_card img {
+                            width     : 100%;
+                            height    : 360px;
+                            object-fit: contain;
+                            transform : none;
+                        }
+
+                        #aboutjapan h2 .onepiece-logo {
+                            height    : 60px;
+                            width     : auto;
+                            max-width : 200px;
+                            object-fit: contain;
                         }
 
                         #aboutjapan h2 {

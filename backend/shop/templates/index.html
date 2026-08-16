@@ -16,73 +16,59 @@
     <!-- banner -->
     <div id="banner">
         <div class="banner video">
-            <iframe width="1200" height="315" src="https://www.youtube.com/embed/TZMoQjvoICE?si=7OO4-wWodcN2Fuv-" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-            <div class="banner_cover"></div>
-            <div class="banner_words"><strong>宮崎駿と一緒に旅しよう</strong></div>
+            <div class="swiper-container banner-swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <img src="{% static 'img/banner/strawhat.png' %}" alt="草帽海賊團">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="{% static 'img/banner/redhair.png' %}" alt="紅髮海賊團">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="{% static 'img/banner/blackbeard.png' %}" alt="黑鬍子海賊團">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="{% static 'img/banner/crossguild.png' %}" alt="十字公會">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="{% static 'img/banner/whitebeard.png' %}" alt="白鬍子海賊團">
+                    </div>
+                </div>
+                <div class="swiper-pagination banner-pagination"></div>
+                <div class="swiper-button-prev banner-prev"></div>
+                <div class="swiper-button-next banner-next"></div>
+            </div>
         </div>
     </div>
     <!-- aboutjapan -->
     <div id="aboutjapan">
         <div class="container">
             <div data-aos="fade-up" data-aos-duration="3000">
-                <h2><strong>日本について<img src="{% static 'img/日本國旗.png' %}" alt="日本國旗"></strong></h2>
+                <h2><strong>ONE PIECE<img class="onepiece-logo" src="{% static 'img/onepiece_logo.png' %}" alt="ONE PIECE"></strong></h2>
             </div>
             <div class="item_groups">
                 <div data-aos="fade-up" data-aos-duration="3000">
                     <div class="about_words">
-                        <p><strong>日本は通称日本と呼ばれ、東アジアの島国であり、日本列島、琉球列島、伊豆小笠原諸島を含む6,852の島からなり、面積は約378,000平方キロメートルです。アジア最大の先進国です。国土全体は、太平洋、オホーツク海、東シナ海に囲まれ、西は朝鮮半島、ロシア極東、北東は千島列島、南西は中国本土の東部に接しています。人口は1億2,600万人で、世界のすべての国の中で11位であり、すべての先進国の中で米国に次いで2番目です。</strong></p>
-                    </div>
-                </div>
-                <div data-aos="fade-down" data-aos-easing="linear" data-aos-duration="1000">
-                    <div class="about_img">
-                        <div class="north_island2">
-                            <p class="north2_word">北海道</p>
-                            <div class="north_island">
-                                <p class="north_word">
-                                    <a href="{% url 'about_miyazaki' %}#countries_north" class="north"></a>
-                                    北海道
-                                </p>
-                            </div>
-                        </div>
-                        <div class="main_island2">
-                            <p class="main2_word">本州</p>
-                            <div class="main_island">
-                                <p class="main_word">
-                                    <a href="{% url 'about_miyazaki' %}#countries_main" class="main"></a>
-                                    本州
-                                </p>
-                            </div>
-                        </div>
-                        <div class="south_island2">
-                            <p class="south2_word">四國</p>
-                            <div class="south_island">
-                                <p class="south_word">
-                                    <a href="{% url 'about_miyazaki' %}#countries_south" class="south"></a>
-                                    四國
-                                </p>
-                            </div>
-                        </div>
-                        <div class="west_island2">
-                            <p class="west2_word">九州</p>
-                            <div class="west_island">
-                                <p class="west_word">
-                                    <a href="{% url 'about_miyazaki' %}#countries_west" class="west"></a>
-                                    九州
-                                </p>
-                            </div>
-                        </div>
+                        <p><strong>《ONE PIECE》（日語：ONE PIECE／ワンピース；中文譯名：海賊王、航海王），是日本漫畫家尾田榮一郎創作的少年漫畫，自1997年7月22日起在集英社旗下雜誌《週刊少年Jump》連載、同年12月發行第一冊單行本，至今已出版113冊單行本。並在漫畫雜誌《週刊少年Jump》中長期佔據人氣榜的第一名，單行本在日本以外，亦已有30多個國家翻譯版本發行。另外也衍生出諸多衍生作品，包括同名的電視動畫、電影、小說和電子遊戲等周邊媒體產品。</strong></p>
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
-    <!-- likeanimation -->
-    <div id="likeanimation">
-        <div class="container">
-            <div class="like_words">
-                <h2><strong>古典的な引用</strong></h2>
-                <p><strong>
-        子供のように怒鳴ることができなくなったのはいつですか。心の小さな感情が山のように溢れ出るまで山のように積もりました。いつまでも子供のようであるほうがいい。</strong></p>
+            <div class="character_title">
+                <h2><strong>ONE PIECE 角色</strong></h2>
+            </div>
+            <div class="character_cards">
+                <div class="character_card">
+                    <img src="{% static 'img/characters/ace.png' %}" alt="艾斯">
+                    <h3>艾斯</h3>
+                </div>
+                <div class="character_card">
+                    <img src="{% static 'img/characters/luffy.png' %}" alt="魯夫">
+                    <h3>魯夫</h3>
+                </div>
+                <div class="character_card">
+                    <img src="{% static 'img/characters/sabo.png' %}" alt="薩波">
+                    <h3>薩波</h3>
+                </div>
             </div>
         </div>
     </div>
@@ -335,6 +321,21 @@
 
 {% block extra_scripts %}
     <script>
+        var bannerSwiper = new Swiper('.banner-swiper', {
+            loop: true,
+            autoplay: {
+                delay: 4000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.banner-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.banner-next',
+                prevEl: '.banner-prev',
+            },
+        });
         var swiper = new Swiper('.swiper_container1', {
             effect: 'cube',
             grabCursor: true,
