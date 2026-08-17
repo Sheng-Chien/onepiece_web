@@ -56,10 +56,10 @@ function renderCart(data) {
         <div>--------------------</div>
         <div>總額:$${data.total_amount}</div>
         <div class="checkoutEmailRow">
-            <label for="checkoutEmail">Email（結帳通知，可留空）：</label>
+            <label for="checkoutEmail">Email（結帳通知）：</label>
             <input type="email" id="checkoutEmail" placeholder="you@example.com" value="${emailValue}">
         </div>
-        <div id="checkoutBtn" role="button">結帳</div>
+        <button type="button" id="checkoutBtn"${data.items.length === 0 ? " disabled" : ""}>結帳</button>
     `;
 
     list.querySelectorAll(".delete").forEach((button) => {

@@ -85,3 +85,42 @@
     border-radius: 6px;
     font-size: 1em;
 }
+
+/* 「結帳」主要行動按鈕（CTA）：沿用 #modalCloseBtn 的黑白極簡風格，
+   但做成滿版寬度、更醒目的樣式，並補上 hover/active/disabled 狀態，
+   避免購物車是空的時候看起來像是可以按但按了沒反應。 */
+#checkoutBtn {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 20px;
+    padding: 14px 0;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #333, #111);
+    color: #fff;
+    font-size: 1.1em;
+    font-weight: bold;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+#checkoutBtn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #555, #222);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    transform: translateY(-2px);
+}
+
+#checkoutBtn:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+#checkoutBtn:disabled {
+    background: #ccc;
+    color: #888;
+    cursor: not-allowed;
+    box-shadow: none;
+}

@@ -36,7 +36,7 @@ DEBUG = True
 # ".trycloudflare.com" 這種前導點的寫法會比對任何子網域，
 # 因為 cloudflared 的免費「quick tunnel」每次重啟網址都會換一個隨機子網域，
 # 用萬用字元寫法就不用每次重開隧道都手動改設定（僅供本機開發測試用）。
-ALLOWED_HOSTS = ['.trycloudflare.com']
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '.trycloudflare.com']
 
 # Django 4+ 對 HTTPS 請求會額外檢查 Referer 是否在這個清單內才放行 CSRF，
 # 同樣用萬用字元涵蓋 cloudflared 隨機產生的 quick tunnel 網域。
