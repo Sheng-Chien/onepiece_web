@@ -7,8 +7,8 @@
     <script src="https://kit.fontawesome.com/05c128ff7b.js" crossorigin="anonymous"></script>
     <link rel=stylesheet type="text/css" href="about.css">
     <link rel="stylesheet" href="../package/swiper-bundle.min.css">
-    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
-    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/swiper@8.4.7/swiper-bundle.min.css">
+    <script src="https://unpkg.com/swiper@8.4.7/swiper-bundle.min.js"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
@@ -59,8 +59,29 @@
 
     <!-- banner -->
     <div id="banner">
-
-        <div class="banner image">
+        <div class="banner video">
+            <div class="swiper banner-swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <img src="img/banner/strawhat.png" alt="草帽海賊團">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="img/banner/redhair.png" alt="紅髮海賊團">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="img/banner/blackbeard.png" alt="黑鬍子海賊團">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="img/banner/crossguild.png" alt="十字公會">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="img/banner/whitebeard.png" alt="白鬍子海賊團">
+                    </div>
+                </div>
+                <div class="swiper-pagination banner-pagination"></div>
+                <div class="swiper-button-prev banner-prev"></div>
+                <div class="swiper-button-next banner-next"></div>
+            </div>
             <div class="banner_words"><strong>となりのトトロ（小梅の家）</strong></div>
         </div>
     </div>
@@ -385,11 +406,25 @@
 
     <!-- Initialize Swiper -->
     <script>
-        var swiper = new Swiper('.swiper-container', {
-            // autoplay: {
-            //     delay: 3000,
-            // },
+        document.addEventListener('DOMContentLoaded', function () {
+            new Swiper('.banner-swiper', {
+                loop: true,
+                speed: 800,
+                autoplay: {
+                    delay: 4000,
+                    disableOnInteraction: false,
+                },
+                pagination: {
+                    el: '.banner-pagination',
+                    clickable: true,
+                },
+                navigation: {
+                    nextEl: '.banner-next',
+                    prevEl: '.banner-prev',
+                },
+            });
         });
+    </script>
 
 
 

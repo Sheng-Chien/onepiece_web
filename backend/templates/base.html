@@ -13,6 +13,8 @@
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 
+    <link rel="stylesheet" type="text/css" href="{% static 'css/common.css' %}">
+
     {# Each page keeps its own historical stylesheet (index.css, shop.css, ...). #}
     {% block page_css %}{% endblock %}
 
@@ -23,6 +25,13 @@
 </head>
 
 <body>
+    {# Fixed manga collage behind the whole site; content sits above it in .wrap. #}
+    <div class="page-manga-bg" aria-hidden="true">
+        <img src="{% static 'img/backgrounds/manga-01-crew.png' %}" alt="">
+        <img src="{% static 'img/backgrounds/manga-02-luffy-kizaru.png' %}" alt="">
+        <img src="{% static 'img/backgrounds/manga-03-egghead.png' %}" alt="">
+    </div>
+
     {# .wrap only sets max-width/centering (see shop.css/love.css/recommend.css); #}
     {# applying it uniformly here instead of copy/pasting it into every page. #}
     <div class="wrap">

@@ -7,16 +7,38 @@
     <link rel="stylesheet" type="text/css" href="{% static 'css/aboutM.css' %}">
 {% endblock %}
 
+{% block extra_head %}
+    <link rel="stylesheet" href="https://unpkg.com/swiper@8.4.7/swiper-bundle.min.css">
+    <script src="https://unpkg.com/swiper@8.4.7/swiper-bundle.min.js"></script>
+{% endblock %}
+
 {% block content %}
 <!-- banner -->
     <div id="banner">
-        <div class="banner image">
-            <div>
-                <img src="{% static 'img/動漫圖片/關於宮崎駿.jpg' %}" alt="關於宮崎駿" width="100%">
+        <div class="banner video">
+            <div class="swiper banner-swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <img src="{% static 'img/banner/strawhat.png' %}" alt="草帽海賊團">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="{% static 'img/banner/redhair.png' %}" alt="紅髮海賊團">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="{% static 'img/banner/blackbeard.png' %}" alt="黑鬍子海賊團">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="{% static 'img/banner/crossguild.png' %}" alt="十字公會">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="{% static 'img/banner/whitebeard.png' %}" alt="白鬍子海賊團">
+                    </div>
+                </div>
+                <div class="swiper-pagination banner-pagination"></div>
+                <div class="swiper-button-prev banner-prev"></div>
+                <div class="swiper-button-next banner-next"></div>
             </div>
             <div class="banner_words"><strong>宮崎駿と一緒に旅しよう</strong></div>
-            <!-- <div class="banner_words"><strong>宮崎駿について</strong> -->
-
             <div class="banner_left">
                 <div class="north_land">
                     <p>北海道</p>
@@ -31,8 +53,6 @@
                     <p>四國</p>
                 </div>
             </div>
-
-            <div class="banner_right"></div>
         </div>
     </div>
     <!-- <div id="countries_north"></div> -->
@@ -543,6 +563,26 @@
         $(function () {
             $("#countries4_words h2").on("click", function () {
                 $("#countries4_img").slideToggle(2000);
+            });
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            new Swiper('.banner-swiper', {
+                loop: true,
+                speed: 800,
+                autoplay: {
+                    delay: 4000,
+                    disableOnInteraction: false,
+                },
+                pagination: {
+                    el: '.banner-pagination',
+                    clickable: true,
+                },
+                navigation: {
+                    nextEl: '.banner-next',
+                    prevEl: '.banner-prev',
+                },
             });
         });
     </script>

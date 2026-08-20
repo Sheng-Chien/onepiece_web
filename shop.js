@@ -26,9 +26,9 @@ cards.forEach((cards) => {
     cardslist += `
      <div class="products">
                 <img src="${cards.productsImg}" alt="${cards.productsName}">
-                <p>${cards.productsName}</p>
+                <h3 class="product-name"><strong>${cards.productsName}</strong></h3>
                 <div class="oneContent">
-                    <p>${cards.productsPrice}</p>
+                    <p class="product-price"><strong>${cards.productsPrice}</strong></p>
                     <img 
                     data-products-name=${cards.productsName}
                     data-products-price=${cards.productsPrice}

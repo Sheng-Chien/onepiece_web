@@ -21,12 +21,14 @@
 }
 
 .wrap {
-    max-width: 1920px;
-    margin: auto;
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
 }
 
 body {
     background-image: url(img/漫畫一.png);
+    overflow-x: hidden;
 }
 
 
@@ -220,15 +222,60 @@ body {
 
 /* banner */
 
-#banner .image {
-    background-image: url(img/風景封面.png);
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
+#banner {
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: 0;
+    position: relative;
+    left: 0;
+    right: 0;
+    box-sizing: border-box;
+}
+
+#banner .video {
+    position: relative;
+    font-size: 0;
     width: 100%;
     height: 100vh;
     overflow: hidden;
-    position: relative;
+    background: #000;
+}
+
+#banner .banner-swiper,
+#banner .banner-swiper .swiper-wrapper,
+#banner .banner-swiper .swiper-slide {
+    width: 100% !important;
+    height: 100%;
+    margin: 0;
+}
+
+#banner .banner-swiper .swiper-slide {
+    display: block;
+}
+
+#banner .banner-swiper .swiper-slide img {
+    display: block;
+    width: 100%;
+    min-width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+}
+
+#banner .banner-pagination .swiper-pagination-bullet {
+    background: #fff;
+    opacity: 0.6;
+}
+
+#banner .banner-pagination .swiper-pagination-bullet-active {
+    opacity: 1;
+}
+
+#banner .banner-prev,
+#banner .banner-next {
+    color: #fff;
 }
 
 #banner_phone {
@@ -239,6 +286,7 @@ body {
     position: absolute;
     bottom: 0;
     left: 0;
+    z-index: 4;
     width: 300px;
     height: 100px;
     color: white;
@@ -249,98 +297,6 @@ body {
     border-radius: 10px;
     background-color: rgba(240, 128, 128, 0.6);
 }
-
-
-/* swiper */
-
-
-/*這裡開始
-
-
-
-
-
-html,
-body {
-    /* position: relative; 
-    height: 100%;
-    background-image: url(img/漫畫一.png);
-}
-
-
-
-
-body {
-    background: #eee;
-    font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
-    font-size: 14px;
-    color: #000;
-    margin: 0;
-    padding: 0;
-}
-
-.swiper-container {
-    width: 100%;
-    height: 100%;
-    margin-left: auto;
-    margin-right: auto;
-    position: relative;
-}
-
-.swiper-container .banner_words {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 300px;
-    height: 100px;
-    color: white;
-    font-size: 25px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 10px;
-    background-color: rgba(240, 128, 128, 0.6);
-}
-
-.swiper-container .banner_cover {
-    width: 100%;
-    height: 100vh;
-    background-color: white;
-    opacity: 0;
-    overflow: hidden;
-    position: absolute;
-    top: 0px;
-    left: 0px;
-    z-index: 1;
-    border: 5px solid black;
-}
-
-.swiper-slide {
-    text-align: center;
-    font-size: 18px;
-    background: #fff;
-    /* Center slide text vertically 
-    display: -webkit-box;
-    display: -ms-flexbox;
-    display: -webkit-flex;
-    display: flex;
-    -webkit-box-pack: center;
-    -ms-flex-pack: center;
-    -webkit-justify-content: center;
-    justify-content: center;
-    -webkit-box-align: center;
-    -ms-flex-align: center;
-    -webkit-align-items: center;
-    align-items: center;
-}
-
-.swiper-container .swiper-wrapper img {
-    height: 100vh;
-    width: 100%;
-    z-index: 0;
-}
-
-*/
 
 
 /* arrange */
@@ -1138,15 +1094,6 @@ label {
 }
 
 @media screen and (max-width:962px) {
-    #banner .image {
-        background-image: url(img/動漫圖片/宮崎駿推薦.jpg);
-        background-repeat: no-repeat;
-        background-size: cover;
-        background-position: center;
-        width: 100%;
-        overflow: hidden;
-        position: relative;
-    }
     .hb {
         cursor: pointer;
         border: 2px solid pink;
@@ -1201,14 +1148,19 @@ label {
         .hb span {
             width: 20px;
         }
-        #banner {
-            display: none;
+        #banner,
+        #banner .video {
+            width: 100%;
+            height: 100vh;
+        }
+        #banner .banner-swiper,
+        #banner .banner-swiper .swiper-slide,
+        #banner .banner-swiper .swiper-slide img {
+            width: 100%;
+            height: 100%;
         }
         #banner_phone {
-            display: block;
-        }
-        #banner_phone img {
-            width: 100%;
+            display: none;
         }
         #arrange .arrange_groups {
             display: none;

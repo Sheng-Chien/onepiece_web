@@ -8,6 +8,7 @@
     
     body {
         background-image: url(img/漫畫一.png);
+        overflow-x: hidden;
     }
     
     .container {
@@ -222,27 +223,57 @@
     }
     /* banner */
     
-    #banner .image {
-        background-repeat: no-repeat;
-        background-size: cover;
-        background-position: center;
+    #banner {
+        width: 100vw;
+        max-width: 100vw;
+        margin-left: calc(50% - 50vw);
+        position: relative;
+    }
+    
+    #banner .video {
+        position: relative;
+        font-size: 0;
         width: 100%;
         height: 100vh;
         overflow: hidden;
-        position: relative;
-        top: -100px;
-        /* z-index         : -1; */
-        /* filter          : blur(5px);  */
+        background: #000;
     }
     
-    #banner .image img {
-        filter: blur(5px);
+    #banner .banner-swiper {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+    }
+    
+    #banner .banner-swiper .swiper-slide img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+    
+    #banner .banner-pagination .swiper-pagination-bullet {
+        background: #fff;
+        opacity: 0.6;
+    }
+    
+    #banner .banner-pagination .swiper-pagination-bullet-active {
+        opacity: 1;
+    }
+    
+    #banner .banner-prev,
+    #banner .banner-next {
+        color: #fff;
     }
     
     #banner .banner_words {
         position: absolute;
         bottom: 0;
         left: 0;
+        z-index: 4;
         width: 300px;
         height: 100px;
         color: white;
@@ -2305,8 +2336,18 @@
                 width: 100%;
                 margin: auto;
             }
-            #banner .image {
-                height: auto;
+            #banner,
+            #banner .video {
+                width: 100vw;
+                height: 100vh;
+            }
+            #banner .banner-swiper {
+                width: 100%;
+                height: 100%;
+            }
+            #banner .banner-swiper .swiper-slide img {
+                width: 100%;
+                height: 100%;
             }
             #nav .icons i {
                 display: none;
@@ -2343,9 +2384,6 @@
             }
             #banner .banner_words {
                 display: none;
-            }
-            #banner .image img {
-                filter: blur(0px);
             }
             #banner .banner_left {
                 display: none;

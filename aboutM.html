@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel=stylesheet type="text/css" href="aboutM.css">
+    <link rel="stylesheet" href="https://unpkg.com/swiper@8.4.7/swiper-bundle.min.css">
+    <script src="https://unpkg.com/swiper@8.4.7/swiper-bundle.min.js"></script>
     <script src="https://kit.fontawesome.com/05c128ff7b.js" crossorigin="anonymous"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
@@ -57,13 +59,30 @@
 
     <!-- banner -->
     <div id="banner">
-        <div class="banner image">
-            <div>
-                <img src="img/動漫圖片/關於宮崎駿.jpg" alt="關於宮崎駿" width="100%">
+        <div class="banner video">
+            <div class="swiper banner-swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <img src="img/banner/strawhat.png" alt="草帽海賊團">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="img/banner/redhair.png" alt="紅髮海賊團">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="img/banner/blackbeard.png" alt="黑鬍子海賊團">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="img/banner/crossguild.png" alt="十字公會">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="img/banner/whitebeard.png" alt="白鬍子海賊團">
+                    </div>
+                </div>
+                <div class="swiper-pagination banner-pagination"></div>
+                <div class="swiper-button-prev banner-prev"></div>
+                <div class="swiper-button-next banner-next"></div>
             </div>
             <div class="banner_words"><strong>宮崎駿と一緒に旅しよう</strong></div>
-            <!-- <div class="banner_words"><strong>宮崎駿について</strong> -->
-
             <div class="banner_left">
                 <div class="north_land">
                     <p>北海道</p>
@@ -78,8 +97,6 @@
                     <p>四國</p>
                 </div>
             </div>
-
-            <div class="banner_right"></div>
         </div>
     </div>
     <!-- <div id="countries_north"></div> -->
@@ -672,6 +689,26 @@
 
             });
 
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            new Swiper('.banner-swiper', {
+                loop: true,
+                speed: 800,
+                autoplay: {
+                    delay: 4000,
+                    disableOnInteraction: false,
+                },
+                pagination: {
+                    el: '.banner-pagination',
+                    clickable: true,
+                },
+                navigation: {
+                    nextEl: '.banner-next',
+                    prevEl: '.banner-prev',
+                },
+            });
         });
     </script>
 

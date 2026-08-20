@@ -8,7 +8,8 @@
 }
 
 body {
-    background-image: url(img/漫畫一.png);
+    background-image: none;
+    background-color: transparent;
 }
 
 .container {

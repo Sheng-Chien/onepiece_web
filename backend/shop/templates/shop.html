@@ -7,11 +7,40 @@
     <link rel="stylesheet" type="text/css" href="{% static 'css/shop.css' %}">
 {% endblock %}
 
+{% block extra_head %}
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+{% endblock %}
+
 {% block content %}
     <!-- banner -->
     <div id="banner">
-        <div class="banner image">
-            <div class="banner_words"><strong>通販（つうはん）</strong></div>
+        <div class="banner video">
+            <div class="swiper swiper-container banner-swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <img src="{% static 'img/banner/strawhat.png' %}" alt="草帽海賊團">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="{% static 'img/banner/redhair.png' %}" alt="紅髮海賊團">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="{% static 'img/banner/blackbeard.png' %}" alt="黑鬍子海賊團">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="{% static 'img/banner/crossguild.png' %}" alt="十字公會">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="{% static 'img/banner/whitebeard.png' %}" alt="白鬍子海賊團">
+                    </div>
+                </div>
+                <div class="swiper-pagination banner-pagination"></div>
+                <div class="swiper-button-prev banner-prev"></div>
+                <div class="swiper-button-next banner-next"></div>
+            </div>
+            <ul class="banner_title">
+                <li class="bottom_line4"><a href="{% url 'shop_page' %}"><strong>通販（つうはん）</strong></a></li>
+            </ul>
         </div>
     </div>
 
@@ -27,6 +56,23 @@
 {% endblock %}
 
 {% block extra_scripts %}
+    <script>
+        var bannerSwiper = new Swiper('.banner-swiper', {
+            loop: true,
+            autoplay: {
+                delay: 4000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.banner-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.banner-next',
+                prevEl: '.banner-prev',
+            },
+        });
+    </script>
     {# type="module" because shop.js uses ES module `import`/`fetch`. #}
     <script type="module" src="{% static 'js/shop.js' %}"></script>
 {% endblock %}

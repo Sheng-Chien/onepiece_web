@@ -19,9 +19,9 @@ function renderProducts(products) {
             (product) => `
     <div class="products">
         <img src="/static/${product.image}" alt="${product.name}">
-        <p>${product.name}</p>
+        <h3 class="product-name"><strong>${product.name}</strong></h3>
         <div class="oneContent">
-            <p>$${product.price}</p>
+            <p class="product-price"><strong>$${product.price}</strong></p>
             <img
                 data-product-id="${product.id}"
                 class="addCart"

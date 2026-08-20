@@ -256,7 +256,7 @@
 
                     #aboutjapan {
                         width              : 100%;
-                        padding            : 100px 0 100px 0;
+                        padding            : 100px 0 32px 0;
                         background-size    : cover;
                         background-repeat  : no-repeat;
                         background-position: center;
@@ -593,8 +593,7 @@
                     /* roles */
 
                     #role {
-                        width : 100%;
-                        height: 100vh;
+                        display: none;
                     }
 
                     #role_phone {
@@ -617,26 +616,55 @@
                     #animations h2 {
                         text-align: center;
                         font-size : 40px;
-                        padding   : 100px 0;
+                        padding   : 32px 0 24px;
+                    }
+
+                    html {
+                        background-color: #fff;
                     }
 
                     body {
-                        background      : #fff;
+                        background-color: transparent;
                         font-family     : Helvetica Neue, Helvetica, Arial, sans-serif;
                         font-size       : 14px;
                         color           : #000;
                         margin          : 0;
                         padding         : 0;
-                        background-image: url(img/漫畫一.png);
                     }
 
-                    .swiper_container1 {
-                        width        : 600px;
-                        height       : 600px;
-                        position     : absolute;
-                        margin-bottom: 20px;
-                        border       : 5px solid pink;
-                        box-shadow   : 10px 10px 12px pink;
+                    .page-manga-bg {
+                        position       : fixed;
+                        inset          : 0;
+                        z-index        : -1;
+                        display        : flex;
+                        flex-direction : column;
+                        pointer-events : none;
+                        opacity        : 0.22;
+                    }
+
+                    .page-manga-bg img {
+                        width           : 100%;
+                        height          : 33.333%;
+                        object-fit      : cover;
+                        object-position : center;
+                    }
+
+                    .swiper-animations-wrap {
+                        position : relative;
+                        width    : 100%;
+                        max-width: none;
+                        height   : 680px;
+                    }
+
+                    .swiper-animations-wrap .swiper_container1 {
+                        position  : absolute;
+                        left      : 50%;
+                        top       : 0;
+                        width     : 600px;
+                        height    : 600px;
+                        margin    : 0 0 0 -300px;
+                        border    : 5px solid pink;
+                        box-shadow: 10px 10px 12px pink;
                     }
 
                     .swiper_slide1 {
@@ -1564,13 +1592,18 @@
                             font-size: 20px;
                         }
 
-                        .swiper_container1 {
-                            width        : 400px;
-                            height       : 400px;
-                            position     : absolute;
-                            margin-bottom: 20px;
-                            border       : 5px solid pink;
-                            box-shadow   : 10px 10px 12px pink;
+                        .swiper-animations-wrap {
+                            height: 480px;
+                        }
+
+                        .swiper-animations-wrap .swiper_container1 {
+                            width     : 400px;
+                            height    : 400px;
+                            position  : absolute;
+                            left      : 50%;
+                            margin    : 0 0 0 -200px;
+                            border    : 5px solid pink;
+                            box-shadow: 10px 10px 12px pink;
                         }
 
                         #recommend h2 {
@@ -1931,13 +1964,18 @@
                             font-size: 20px;
                         }
 
-                        .swiper_container1 {
-                            width        : 230px;
-                            height       : 230px;
-                            position     : absolute;
-                            margin-bottom: 20px;
-                            border       : 5px solid pink;
-                            box-shadow   : 10px 10px 12px pink;
+                        .swiper-animations-wrap {
+                            height: 310px;
+                        }
+
+                        .swiper-animations-wrap .swiper_container1 {
+                            width     : 230px;
+                            height    : 230px;
+                            position  : absolute;
+                            left      : 50%;
+                            margin    : 0 0 0 -115px;
+                            border    : 5px solid pink;
+                            box-shadow: 10px 10px 12px pink;
                         }
 
                         #recommend h2 {

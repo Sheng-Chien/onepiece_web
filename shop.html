@@ -7,6 +7,8 @@
     <script src="https://kit.fontawesome.com/05c128ff7b.js" crossorigin="anonymous"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
     <link rel=stylesheet type="text/css" href="shop.css">
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <title>Document</title>
@@ -27,7 +29,7 @@
                             <li class="bottom_line3"><a href="recommend.html"><strong>宮殿ファンにおすすめ</strong></a></li>
                             <!-- <li><strong>七岐店</strong></li> -->
                             <li class="bottom_line4"><a href="shop.html"><strong>通販（つうはん）</strong></a></li>
-                            <li><a href=""><img src="img/去背購物車.png" alt="購物車"><strong class="cartAmount">0</strong></a></li>
+                            <li><a href="checkout.html"><img src="img/去背購物車.png" alt="購物車"><strong class="cartAmount">0</strong></a></li>
                         </ul>
 
                     </div>
@@ -56,8 +58,32 @@
         </div>
         <!-- banner -->
         <div id="banner">
-            <div class="banner image">
-                <div class="banner_words"><strong>通販（つうはん）</strong></div>
+            <div class="banner video">
+                <div class="swiper swiper-container banner-swiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <img src="backend/static/img/banner/strawhat.png" alt="草帽海賊團">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="backend/static/img/banner/redhair.png" alt="紅髮海賊團">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="backend/static/img/banner/blackbeard.png" alt="黑鬍子海賊團">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="backend/static/img/banner/crossguild.png" alt="十字公會">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="backend/static/img/banner/whitebeard.png" alt="白鬍子海賊團">
+                        </div>
+                    </div>
+                    <div class="swiper-pagination banner-pagination"></div>
+                    <div class="swiper-button-prev banner-prev"></div>
+                    <div class="swiper-button-next banner-next"></div>
+                </div>
+                <ul class="banner_title">
+                    <li class="bottom_line4"><a href="shop.html"><strong>通販（つうはん）</strong></a></li>
+                </ul>
             </div>
         </div>
 
@@ -111,6 +137,23 @@
             </div>
         </div>
               
+        <script>
+            var bannerSwiper = new Swiper('.banner-swiper', {
+                loop: true,
+                autoplay: {
+                    delay: 4000,
+                    disableOnInteraction: false,
+                },
+                pagination: {
+                    el: '.banner-pagination',
+                    clickable: true,
+                },
+                navigation: {
+                    nextEl: '.banner-next',
+                    prevEl: '.banner-prev',
+                },
+            });
+        </script>
         <script type="module" src="shop.js"></script>
 
 

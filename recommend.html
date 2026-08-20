@@ -61,7 +61,29 @@
 
         <!-- banner -->
         <div id="banner">
-            <div class="banner image">
+            <div class="banner video">
+                <div class="swiper swiper-container banner-swiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <img src="backend/static/img/banner/strawhat.png" alt="草帽海賊團">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="backend/static/img/banner/redhair.png" alt="紅髮海賊團">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="backend/static/img/banner/blackbeard.png" alt="黑鬍子海賊團">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="backend/static/img/banner/crossguild.png" alt="十字公會">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="backend/static/img/banner/whitebeard.png" alt="白鬍子海賊團">
+                        </div>
+                    </div>
+                    <div class="swiper-pagination banner-pagination"></div>
+                    <div class="swiper-button-prev banner-prev"></div>
+                    <div class="swiper-button-next banner-next"></div>
+                </div>
                 <div class="banner_words"><strong>宮殿ファンにおすすめ</strong></div>
             </div>
         </div>
@@ -787,29 +809,26 @@
 
 
 
-    <!-- 這裡開始
-
-    <!-- Swiper JS 
-    <script src="../package/swiper-bundle.min.js"></script>
-
-    <!-- Initialize Swiper 
     <script>
-        var swiper = new Swiper('.swiper-container', {
-            direction: 'vertical',
+        var bannerSwiper = new Swiper('.banner-swiper', {
+            loop: true,
             slidesPerView: 1,
-            spaceBetween: 30,
-            mousewheel: true,
-            // autoplay: {
-            //     delay: 3000,
-            // },
+            observer: true,
+            observeParents: true,
+            autoplay: {
+                delay: 4000,
+                disableOnInteraction: false,
+            },
             pagination: {
-                el: '.swiper-pagination',
+                el: '.banner-pagination',
                 clickable: true,
             },
+            navigation: {
+                nextEl: '.banner-next',
+                prevEl: '.banner-prev',
+            },
         });
-    </script> 
-    
--->
+    </script>
 
 </body>
 </body>

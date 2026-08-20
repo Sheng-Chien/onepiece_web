@@ -16,9 +16,11 @@
                     <li class="bottom_line4"><a href="{% url 'about_page' %}"><strong>關於我們</strong></a></li>
                     <li class="bottom_line1"><a href="#footer"><strong>聯絡</strong></a></li>
                     <li>
-                        <a href="{% url 'checkout_page' %}"><img src="{% static 'img/去背購物車.png' %}" alt="購物車"></a>
-                        {# Filled in by the cart-count JS added in step 6/7 (fetches /api/cart/). #}
-                        <strong class="cartAmount">0</strong>
+                        <a href="{% url 'checkout_page' %}">
+                            <img src="{% static 'img/去背購物車.png' %}" alt="購物車">
+                            {# Filled in by the cart-count JS added in step 6/7 (fetches /api/cart/). #}
+                            <strong class="cartAmount">0</strong>
+                        </a>
                     </li>
                 </ul>
             </div>
